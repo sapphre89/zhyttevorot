@@ -1267,6 +1267,22 @@
     #screen-about .about-bio { font-family: 'Lora', Georgia, serif; font-size: 1.04rem; line-height: 1.8; }
     #screen-about .about-bio p:first-child::first-letter { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 2.7em; float: left; line-height: 0.9; margin: 0.06em 0.1em 0 0; color: var(--accent); }
     #screen-about .about-note { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 0.98rem; }
+    /* Картки випусків: великий кадр + назва */
+    .works-list { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 560px) { .works-list { grid-template-columns: 1fr 1fr; gap: 16px; } }
+    .ep-card { position: relative; cursor: pointer; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: transform .2s ease, border-color .2s ease; }
+    .ep-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .ep-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .ep-thumb { position: relative; aspect-ratio: 16 / 9; background: var(--bg-secondary); }
+    .ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ep-dur, .ep-saved { position: absolute; bottom: 8px; font-family: var(--ui-font, sans-serif); font-weight: 600; font-size: .72rem; line-height: 1; padding: 5px 8px; border-radius: 8px; background: rgba(0,0,0,.72); color: #fff; }
+    .ep-dur { right: 8px; }
+    .ep-saved { left: 8px; }
+    .ep-body { padding: 12px 52px 14px 14px; }
+    .ep-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.12rem; line-height: 1.3; color: var(--text); margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ep-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .78rem; color: var(--text-muted); }
+    .ep-short { color: var(--accent); font-weight: 600; }
+    .ep-fav { position: absolute; right: 6px; bottom: 8px; }
   </style>
 </head>
 <body>
@@ -1618,19 +1634,19 @@
 
     function workCard(w) {
       const fav = favorites.has(w.id);
+      const meta = [catName(w.cat), fmtDate(w.date)].filter(Boolean).join(" · ");
       return `
-        <article class="work-card" data-open="${esc(w.id)}" tabindex="0">
-          <div class="work-thumb wide cover-gen" aria-hidden="true">${coverInner(w)}</div>
-          <div class="work-card-body">
-            <div class="work-card-author">${esc(catName(w.cat))}</div>
-            <h3 class="work-card-title">${esc(w.title)}</h3>
-            <p class="work-card-excerpt">${esc(firstLine(w))}</p>
-            <div class="work-card-meta">
-              <span class="video-badge">${ICON_PLAY} ${w.min ? w.min + " хв" : "дивитися"}</span>${w.shorts.length ? `<span>+ коротка версія</span>` : ""}${saved.has(w.id) ? `<span>⬇ збережено</span>` : ""}
-              <span>${esc(fmtDate(w.date))}</span>
-            </div>
+        <article class="ep-card" data-open="${esc(w.id)}" tabindex="0">
+          <div class="ep-thumb">
+            <img src="${esc(ytThumb(w.id, "hqdefault"))}" alt="" loading="lazy" />
+            ${w.min ? `<span class="ep-dur">${w.min} хв</span>` : ""}
+            ${saved.has(w.id) ? `<span class="ep-saved">⬇ збережено</span>` : ""}
           </div>
-          <button class="fav-icon-btn ${fav ? "is-fav" : ""}" data-fav="${esc(w.id)}" aria-label="${fav ? "Прибрати з обраного" : "Додати в обране"}">${ICON_HEART(fav)}</button>
+          <div class="ep-body">
+            <h3 class="ep-title">${esc(w.title)}</h3>
+            <div class="ep-meta"><span>${esc(meta)}</span>${w.shorts.length ? `<span class="ep-short">+ коротка версія</span>` : ""}</div>
+          </div>
+          <button class="fav-icon-btn ep-fav ${fav ? "is-fav" : ""}" data-fav="${esc(w.id)}" aria-label="${fav ? "Прибрати з обраного" : "Додати в обране"}">${ICON_HEART(fav)}</button>
         </article>`;
     }
 
