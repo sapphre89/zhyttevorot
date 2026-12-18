@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Життєворот</title>
+  <meta name="description" content="Авторська передача «Життєворот»: про те, чим жили українці" />
+
+  <!-- PWA та мобільні мета-теги -->
+  <meta name="theme-color" id="meta-theme-color" content="#FBF6EE" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Життєворот" />
+
+  <!-- Вбудована іконка (SVG data URL) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23FBF6EE'/%3E%3Crect x='14' y='14' width='100' height='100' rx='20' fill='none' stroke='%239A4828' stroke-width='3' opacity='0.45'/%3E%3Cpath d='M42 38h20c8 0 14 4 14 12v42c-4-4-10-6-16-6H42V38zm44 0H66c-8 0-14 4-14 12v42c4-4 10-6 16-6h18V38z' fill='none' stroke='%239A4828' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23FBF6EE'/%3E%3Cpath d='M58 54h28c11 0 19 6 19 17v56c-6-5-14-8-22-8H58V54zm64 0H94c-11 0-19 6-19 17v56c6-5 14-8 22-8h25V54z' fill='none' stroke='%239A4828' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Вбудований PWA Manifest через data URL -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Шрифти Google Fonts з підтримкою кирилиці -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       ТЕМИ ТА КОЛЬОРОВІ ЗМІННІ (Контраст тексту >= 4.5:1 в обох темах)
+       ===================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg: #FBF6EE;
+      --bg-secondary: #F3EAD9;
+      --surface: #FFFDF8;
+      --surface-hover: #F7EFE2;
+      --text: #2C2119;           /* Контраст до #FBF6EE: 14.3:1 */
+      --text-muted: #655243;     /* Контраст до #FBF6EE: 6.7:1 */
+      --accent: #9A4828;         /* Теплий теракотовий. Контраст до #FBF6EE: 5.8:1 */
+      --accent-hover: #823A1E;
+      --accent-contrast: #FFFDF8;/* Контраст до #9A4828: 6.2:1 */
+      --accent-soft: rgba(154, 72, 40, 0.11);
+      --gold: #8E6A2C;           /* Тепле приглушене золото. Контраст: 4.9:1 */
+      --border: rgba(44, 33, 25, 0.12);
+      --border-strong: rgba(44, 33, 25, 0.22);
+      --shadow: 0 8px 28px rgba(44, 33, 25, 0.06);
+      --nav-bg: rgba(251, 246, 238, 0.92);
+      --star-opacity: 0;
+      --heart-active: #B5382A;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141626;
+      --bg-secondary: #1B1E33;
+      --surface: #1D2138;
+      --surface-hover: #252A47;
+      --text: #EFE8D8;           /* М'який кремовий. Контраст до #141626: 14.1:1 */
+      --text-muted: #B2ADC0;     /* Контраст до #141626: 7.8:1 */
+      --accent: #D6B06C;         /* Приглушене золото. Контраст до #141626: 8.9:1 */
+      --accent-hover: #E3C285;
+      --accent-contrast: #141626;/* Контраст до #D6B06C: 8.9:1 */
+      --accent-soft: rgba(214, 176, 108, 0.14);
+      --gold: #D6B06C;
+      --border: rgba(239, 232, 216, 0.12);
+      --border-strong: rgba(239, 232, 216, 0.24);
+      --shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(20, 22, 38, 0.92);
+      --star-opacity: 1;
+      --heart-active: #E06D6D;
+    }
+
+    /* =====================================================================
+       БАЗОВІ СТИЛІ ТА ПЛАВНІ ПЕРЕХОДИ
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.6s ease, color 0.6s ease;
+    }
+
+    /* Плавний перехід кольорів для всіх ключових поверхонь */
+    .surface-transition,
+    header, nav, button, input, article, section, a {
+      transition:
+        background-color 0.6s ease,
+        color 0.6s ease,
+        border-color 0.6s ease,
+        box-shadow 0.6s ease,
+        opacity 0.4s ease,
+        transform 0.25s ease;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =====================================================================
+       ВЕРХНЯ ПАНЕЛЬ З ПЕРЕМИКАЧЕМ ТЕМИ (АВТО / ДЕНЬ / НІЧ)
+       ===================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: max(12px, env(safe-area-inset-top)) 16px 8px;
+      pointer-events: none;
+    }
+
+    .theme-switcher {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background-color: var(--nav-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    .theme-btn {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+    }
+
+    .theme-btn.active {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       КОНТЕЙНЕР ЕКРАНІВ
+       ===================================================================== */
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      padding: 68px 22px 32px;
+      animation: fadeSlideIn 0.45s ease both;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================================
+       ЕКРАН 1: ОБКЛАДИНКА
+       ===================================================================== */
+    #screen-cover {
+      padding-top: 64px;
+      padding-bottom: 24px;
+      min-height: calc(100dvh - 84px);
+      position: relative;
+    }
+
+    #screen-cover.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Ледь помітні зірки для нічної теми на обкладинці */
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--star-opacity);
+      transition: opacity 0.8s ease;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background-color: #EFE8D8;
+      animation: twinkle var(--dur, 5s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.12; transform: scale(0.85); }
+      100% { opacity: 0.55; transform: scale(1.15); }
+    }
+
+    .cover-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      margin: auto 0;
+      padding: 44px 28px 40px;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      background-color: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .cover-frame::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .cover-ornament {
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      opacity: 0.85;
+    }
+
+    .cover-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .cover-title {
+      font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
+      font-size: clamp(2.1rem, 8vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .cover-subtitle {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 30ch;
+      margin: 0 auto 32px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 14px 32px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .cover-dedication {
+      position: relative;
+      z-index: 1;
+      margin-top: 28px;
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      padding: 0 12px;
+    }
+
+    /* =====================================================================
+       ЗАГОЛОВКИ РОЗДІЛІВ
+       ===================================================================== */
+    .page-header {
+      margin-bottom: 22px;
+    }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
+      font-size: clamp(1.9rem, 6.5vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .page-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       ЕКРАН 2: КАТАЛОГ ТВОРІВ
+       ===================================================================== */
+    .search-box {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 40px 12px 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .filter-tab.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 600;
+    }
+
+    .catalog-group-title {
+      font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 24px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .catalog-group-title:first-child {
+      margin-top: 4px;
+    }
+
+    .catalog-group-count {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .work-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .work-card:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .work-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .work-card-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .work-card-excerpt {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 10px;
+    }
+
+    .work-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    .fav-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .fav-icon-btn:hover {
+      background-color: var(--accent-soft);
+    }
+
+    .fav-icon-btn.is-fav {
+      color: var(--heart-active);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state svg {
+      margin-bottom: 14px;
+      opacity: 0.55;
+    }
+
+    .empty-state p {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .empty-state span {
+      font-size: 0.85rem;
+    }
+
+    /* =====================================================================
+       ЕКРАН 3: ЧИТАНКА
+       ===================================================================== */
+    .reader-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 6px 10px 6px 4px;
+      border-radius: 8px;
+    }
+
+    .back-btn:hover {
+      color: var(--text);
+      background-color: var(--accent-soft);
+    }
+
+    .reader-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .font-btn {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+
+    .font-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .font-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .reader-fav {
+      width: 34px;
+      height: 34px;
+    }
+
+    .reader-kind {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .reader-title {
+      font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
+      font-size: clamp(1.9rem, 7vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .reader-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .reader-text {
+      --reader-size: 1.08rem;
+      font-family: 'Lora', Georgia, serif;
+      font-size: var(--reader-size);
+      color: var(--text);
+      max-width: 36em;
+    }
+
+    .reader-text.poem {
+      white-space: pre-line;
+      line-height: 1.78;
+    }
+
+    .reader-text.story {
+      line-height: 1.72;
+    }
+
+    .reader-text.story p {
+      margin-bottom: 1em;
+      text-indent: 1.4em;
+    }
+
+    .reader-text.story p:first-child {
+      text-indent: 0;
+    }
+
+    .reader-ornament {
+      color: var(--gold);
+      text-align: center;
+      margin: 30px 0 24px;
+      letter-spacing: 0.6em;
+      opacity: 0.8;
+    }
+
+    .listen-block {
+      margin: 8px 0 28px;
+    }
+
+    .btn-listen {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn-listen:hover {
+      background-color: var(--accent-soft);
+    }
+
+    .video-wrap {
+      margin-top: 16px;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: var(--bg-secondary);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-open-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .reader-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .reader-nav-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      min-height: 72px;
+    }
+
+    .reader-nav-btn.next {
+      text-align: right;
+    }
+
+    .reader-nav-btn:hover:not(:disabled) {
+      background-color: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .reader-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .reader-nav-label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .reader-nav-title {
+      display: block;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       ЕКРАН 4: ПРО АВТОРА
+       ===================================================================== */
+    .about-card {
+      text-align: center;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 24px 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-photo {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 2px solid var(--border-strong);
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-name {
+      font-family: 'Cormorant Garamond', 'Lora', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .about-channel {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .about-bio {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+      text-align: left;
+      margin-bottom: 26px;
+    }
+
+    .about-bio p + p {
+      margin-top: 0.8em;
+    }
+
+    .about-stats {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 26px;
+    }
+
+    .about-stat b {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .about-stat span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .about-note {
+      margin-top: 22px;
+      text-align: center;
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       НИЖНЯ НАВІГАЦІЯ
+       ===================================================================== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background-color: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 4px 12px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 30%;
+      right: 30%;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--accent);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 6px;
+      left: calc(50% + 6px);
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 8px;
+      background-color: var(--heart-active);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 600;
+      line-height: 16px;
+      display: none;
+    }
+
+    .nav-badge.visible {
+      display: block;
+    }
+
+    /* Повідомлення внизу */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 12px);
+      z-index: 60;
+      background-color: var(--text);
+      color: var(--bg);
+      font-size: 0.82rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .work-card-author {
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .reader-author {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin: -2px 0 6px;
+    }
+
+    .reader-author:empty { display: none; }
+
+    .audio-player {
+      width: 100%;
+      margin-top: 4px;
+      color-scheme: light dark;
+    }
+
+    .listen-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* ---------- Обкладинки творів ---------- */
+    .cover-gen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      color: var(--accent-contrast);
+      background: linear-gradient(145deg, var(--accent) 0%, var(--gold) 100%);
+      letter-spacing: 0.02em;
+    }
+
+    .cover-gen img, .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .work-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      align-self: center;
+    }
+
+    .reader-head { text-align: center; }
+
+    .reader-cover {
+      width: min(68vw, 280px);
+      aspect-ratio: 1;
+      margin: 0 auto 24px;
+      border-radius: 22px;
+      overflow: hidden;
+      font-size: 4.4rem;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+    }
+
+    /* ---------- Плеєр ---------- */
+    .player { margin: 6px 0 30px; }
+
+    .player-range {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 22px;
+      cursor: pointer;
+    }
+
+    .player-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      margin-top: 10px;
+    }
+
+    .play-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px var(--accent-soft);
+    }
+
+    .play-btn:hover { background-color: var(--accent-hover); }
+    .play-btn:disabled { opacity: 0.4; cursor: default; }
+
+    .skip-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      color: var(--text-muted);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-weight: 600;
+      gap: 1px;
+    }
+
+    .skip-btn:hover:not(:disabled) { color: var(--text); background-color: var(--accent-soft); }
+    .skip-btn:disabled { opacity: 0.35; cursor: default; }
+
+    .player-note {
+      text-align: center;
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .player-yt { text-align: center; }
+
+    .text-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .text-toggle:hover { color: var(--text); }
+    .text-toggle svg { transition: transform 0.3s ease; }
+    .text-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+    #reader-text-wrap { display: none; padding-top: 10px; }
+    #reader-text-wrap.open { display: block; }
+
+    /* ---------- Міні-плеєр ---------- */
+    .mini-player {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(66px + env(safe-area-inset-bottom));
+      width: min(calc(100% - 20px), 660px);
+      z-index: 55;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 8px 8px 8px;
+      border-radius: 16px;
+      background-color: var(--nav-bg);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+    }
+
+    .mini-player.visible { display: flex; }
+
+    .mini-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .mini-info { flex: 1; min-width: 0; }
+
+    .mini-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-author {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-play {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    body.has-mini .app-shell { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+    body.has-mini .toast { bottom: calc(146px + env(safe-area-inset-bottom)); }
+
+
+    /* ---------- Життєворот: відео-випуски ---------- */
+    .video-poster { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--bg-secondary); border: 1px solid var(--border); }
+    .video-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-poster .play-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .video-poster:hover .play-btn { background-color: var(--accent-hover); }
+    .video-wrap.vertical { aspect-ratio: 9 / 16; max-width: 320px; margin-left: auto; margin-right: auto; }
+    .shorts-block { margin: 18px 0 6px; }
+    .shorts-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 8px; }
+    .short-chip { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); margin-bottom: 8px; font-size: 0.9rem; color: var(--text); }
+    .short-chip:hover { border-color: var(--accent); }
+    .short-chip .chip-ic { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); }
+    .short-player { margin-top: 10px; }
+    .work-thumb.wide { width: 92px; height: 52px; border-radius: 10px; }
+    .filter-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -22px; margin-right: -22px; padding: 0 22px 2px; }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+    .filter-tab { white-space: nowrap; flex-shrink: 0; }
+    .more-btn { display: block; margin: 18px auto 0; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--text-muted); font-size: 0.85rem; }
+
+
+    .offline-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 4px; font-size: 0.82rem; color: var(--text-muted); }
+    .save-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); font-weight: 600; font-size: 0.84rem; }
+    .save-btn.saved { background: var(--accent-soft); }
+    .save-btn:disabled { opacity: .6; cursor: default; }
+    .local-video { width: 100%; border-radius: 14px; background: #000; display: block; }
+    .offline-banner { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 16px; z-index: 45; font-size: .72rem; padding: 6px 10px; border-radius: 999px; background: var(--nav-bg); border: 1px solid var(--border); color: var(--text-muted); display: none; }
+    body.is-offline .offline-banner { display: block; }
+    .offline-note { padding: 18px; border-radius: 14px; border: 1px dashed var(--border-strong); text-align: center; color: var(--text-muted); font-size: .9rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .screen {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="design.css" />
+  <style>
+    /* «Про канал» — святковіший шрифт (поверх дизайну X) */
+    #screen-about .page-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 2.1rem; letter-spacing: -0.01em; }
+    #screen-about .about-name { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 2.05rem; letter-spacing: 0; margin-top: 4px; }
+    #screen-about .about-channel { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.01em; }
+    #screen-about .about-stat b { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.9rem; }
+    #screen-about .about-stat span { font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 0.8rem; }
+    #screen-about .about-bio { font-family: 'Lora', Georgia, serif; font-size: 1.04rem; line-height: 1.8; }
+    #screen-about .about-bio p:first-child::first-letter { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 2.7em; float: left; line-height: 0.9; margin: 0.06em 0.1em 0 0; color: var(--accent); }
+    #screen-about .about-note { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 0.98rem; }
+  </style>
+</head>
+<body>
+  <div class="stars-layer" id="stars" aria-hidden="true"></div>
+
+  <!-- Перемикач теми -->
+  <div class="top-bar">
+    <div class="theme-switcher" role="radiogroup" aria-label="Тема оформлення">
+      <button class="theme-btn" data-mode="auto" role="radio">Авто</button>
+      <button class="theme-btn" data-mode="light" role="radio">☀ День</button>
+      <button class="theme-btn" data-mode="dark" role="radio">☾ Ніч</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- 1. Обкладинка -->
+    <section class="screen" id="screen-cover" aria-label="Обкладинка">
+      <div style="height:8px"></div>
+      <div class="cover-frame">
+        <div class="cover-ornament">
+          <svg width="64" height="20" viewBox="0 0 64 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <path d="M2 10h20M42 10h20"/><path d="M32 2c-4 4-4 12 0 16 4-4 4-12 0-16z"/><circle cx="26" cy="10" r="1.6" fill="currentColor"/><circle cx="38" cy="10" r="1.6" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="cover-label" id="cover-label"></div>
+        <h1 class="cover-title" id="cover-title"></h1>
+        <p class="cover-subtitle" id="cover-subtitle"></p>
+        <button class="btn-primary" data-go="catalog">
+          Дивитися
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p class="cover-dedication" id="cover-dedication"></p>
+    </section>
+
+    <!-- 2. Каталог -->
+    <section class="screen" id="screen-catalog" aria-label="Випуски">
+      <header class="page-header">
+        <h2 class="page-title">Випуски</h2>
+        <p class="page-subtitle" id="catalog-subtitle"></p>
+      </header>
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input class="search-input" id="search" type="search" placeholder="Пошук: Шевченко, Різдво, Кагарлик…" autocomplete="off" aria-label="Пошук випусків" />
+        <button class="search-clear" id="search-clear" aria-label="Очистити пошук">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="filter-tabs" role="tablist">
+        <button class="filter-tab active" data-filter="all" role="tab">Усі</button>
+        <button class="filter-tab" data-filter="saved" role="tab">⬇ Збережені</button>
+        <button class="filter-tab" data-filter="history" role="tab">Історія</button>
+        <button class="filter-tab" data-filter="people" role="tab">Постаті</button>
+        <button class="filter-tab" data-filter="poetry" role="tab">Поезія і пісня</button>
+        <button class="filter-tab" data-filter="holiday" role="tab">Свята й традиції</button>
+        <button class="filter-tab" data-filter="native" role="tab">Рідний край</button>
+        <button class="filter-tab" data-filter="months" role="tab">Календар місяців</button>
+      </div>
+      <div id="catalog-list"></div>
+    </section>
+
+    <!-- 3. Читанка -->
+    <section class="screen" id="screen-reader" aria-label="Читання">
+      <div class="reader-toolbar">
+        <button class="back-btn" id="reader-back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          <span id="reader-back-label">До випусків</span>
+        </button>
+        <div class="reader-controls">
+          <button class="font-btn" id="font-minus" aria-label="Зменшити шрифт">A−</button>
+          <button class="font-btn" id="font-plus" aria-label="Збільшити шрифт">A+</button>
+          <button class="fav-icon-btn reader-fav" id="reader-fav" aria-label="Додати в обране"></button>
+        </div>
+      </div>
+      <article id="reader-article">
+        <div class="reader-head">
+          <div class="reader-cover cover-gen" id="reader-cover"></div>
+          <div class="reader-kind" id="reader-kind"></div>
+          <h2 class="reader-title" id="reader-title"></h2>
+          <div class="reader-author" id="reader-author"></div>
+          <div class="reader-date" id="reader-date"></div>
+        </div>
+        <div class="listen-block" id="listen-block"></div>
+        <div id="text-section">
+          <button class="text-toggle" id="text-toggle" aria-expanded="false">
+            <span>Про випуск</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="reader-text-wrap">
+            <div class="reader-text" id="reader-text"></div>
+            <div class="reader-ornament" aria-hidden="true">✦ ✦ ✦</div>
+          </div>
+        </div>
+      </article>
+      <div class="reader-nav">
+        <button class="reader-nav-btn prev" id="reader-prev">
+          <span class="reader-nav-label">← Попередній</span>
+          <span class="reader-nav-title" id="reader-prev-title"></span>
+        </button>
+        <button class="reader-nav-btn next" id="reader-next">
+          <span class="reader-nav-label">Наступний →</span>
+          <span class="reader-nav-title" id="reader-next-title"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Обране -->
+    <section class="screen" id="screen-favorites" aria-label="Обране">
+      <header class="page-header">
+        <h2 class="page-title">Обране</h2>
+        <p class="page-subtitle">Випуски, які запали в серце</p>
+      </header>
+      <div id="favorites-list"></div>
+    </section>
+
+    <!-- 5. Про автора -->
+    <section class="screen" id="screen-about" aria-label="Про канал">
+      <header class="page-header">
+        <h2 class="page-title">Про канал</h2>
+      </header>
+      <div class="about-card">
+        <div class="about-photo" id="about-photo"></div>
+        <div class="about-name" id="about-name"></div>
+        <div class="about-channel" id="about-channel"></div>
+        <div class="about-stats">
+          <div class="about-stat"><b id="stat-poems">0</b><span id="stat-poems-l">випусків</span></div>
+          <div class="about-stat"><b id="stat-stories">0</b><span id="stat-stories-l">коротких</span></div>
+          <div class="about-stat"><b id="stat-videos">0</b><span id="stat-videos-l">тем</span></div>
+        </div>
+        <div class="about-bio" id="about-bio"></div>
+        <a class="btn-primary" id="about-link" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg>
+          Канал на YouTube
+        </a>
+      </div>
+      <p class="about-note" id="about-note"></p>
+    </section>
+  </div>
+
+  <!-- Нижня навігація -->
+  <nav class="bottom-nav" aria-label="Головне меню">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn" data-go="cover">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        Головна
+      </button>
+      <button class="nav-btn" data-go="catalog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>
+        Випуски
+      </button>
+      <button class="nav-btn" data-go="favorites">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        Обране
+        <span class="nav-badge" id="fav-badge"></span>
+      </button>
+      <button class="nav-btn" data-go="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+        Про канал
+      </button>
+    </div>
+  </nav>
+
+  <!-- Міні-плеєр -->
+  <div class="mini-player" id="mini-player" role="region" aria-label="Зараз звучить">
+    <div class="mini-thumb cover-gen" id="mini-thumb"></div>
+    <div class="mini-info">
+      <div class="mini-title" id="mini-title"></div>
+      <div class="mini-author" id="mini-author"></div>
+    </div>
+    <button class="mini-play" id="mini-play" aria-label="Пауза"></button>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="offline-banner" id="offline-banner">Без інтернету</div>
+
+  <script>
+    /* =====================================================================
+       НАЛАШТУВАННЯ — ЗАМІНИТИ НА СПРАВЖНІ ДАНІ
+       ===================================================================== */
+    const CONFIG = {
+      authorName: "Життєворот",
+      channelName: "YouTube-канал @zhyttevorot",
+      channelUrl: "https://www.youtube.com/@zhyttevorot",
+      coverLabel: "Авторська передача",
+      coverSubtitle: "Про те, чим жили українці, — її голосом",
+      dedication: "Для тебе, з любов'ю — від …",   // TODO: присвята від дарувальника
+      authorPhoto: "images/avtor.jpg",             // кадр з випуску «Тиша і грім Василя Симоненка»
+      authorBio: [
+        "Про те, чим жили українці і що, ймовірно, впливатиме на ваше життя. Цікаві факти, історичні постаті у життєвороті епох.",
+        "Щотижня — новий випуск: історія, постаті, поезія і пісня, свята, рідний край. Тут зібрано всі випуски каналу та їхні короткі версії, щоб їх можна було дивитися й слухати будь-коли."
+      ],
+      aboutNote: "Цей додаток — подарунок. Усі передачі належать авторці каналу «Життєворот»."
+    };
+
+    /* =====================================================================
+       ВИПУСКИ — зібрано з каналу автоматично (build_app.py + data/kanal.json)
+       kind: "video" | "short"; cat: розділ; min: тривалість; text: опис;
+       shorts: короткі версії цього випуску
+       ===================================================================== */
+        const CATS = [{"id": "history", "name": "Історія"}, {"id": "people", "name": "Постаті"}, {"id": "poetry", "name": "Поезія і пісня"}, {"id": "holiday", "name": "Свята й традиції"}, {"id": "native", "name": "Рідний край"}, {"id": "months", "name": "Календар місяців"}];
+    const WORKS = [{"id":"NMAPiC6IXuY","kind":"video","cat":"months","title":"Стежки ГРУДНЯ","date":"2026-12-12","min":14,"sec":812,"text":"...Чи  випадково \"чемпіоном\" по підтримці Акта проголошення незалежності  на Референдумі 1 грудня 1991 -го стала Тернопільщина? Чи можна уявити, що одна з найпрестижніших премій людства виникла через те, що її фундатора замучила совість? Які уроки дає українцям безглузда афганська війна 80-х? А чи можна бандерівців вважати переможцями в історичній перспективі? Відповіді на ці та інші питання - у нашій передачі!","media":null,"shorts":[{"id":"wANTM14UYjY","title":"Чи перемогли бандерівці?"},{"id":"1w2jL8TCF0w","title":"Несолодке минуле"}]},{"id":"ukGWqDT6sQc","kind":"video","cat":"history","title":"Ніхто, крім нас!","date":"2026-12-05","min":22,"sec":1329,"text":"Чи всі розуміють суть волонтерства, попри повсюдне поширення цього вельми позитивного явища? Це праця добровільна, безоплатна, неприбуткова та ще й суспільно-корисна для блага людей, громади чи загалом держави. Зазирнімо у волонтерські спільноти нашого краю? Чим вони живуть, що їх підтримує і дає сили для отієї добровільної, безоплатної... І гасло \"Ніхто, крім нас!\" - то не пафос, не самовдоволення, а констатація факту. Подивившись передачу, може, ви й погодитеся з цим?","media":null,"shorts":[{"id":"TiaEYkHdUbk","title":"Ходімо волонтерити?"}]},{"id":"YStp3280rO4","kind":"video","cat":"months","title":"Зорі ЛИСТОПАДА","date":"2026-11-28","min":18,"sec":1085,"text":"Перша світова минула давно, тож чи варто про неї згадувати? А таки варто, бо є в ній уроки,  що про них українцям доречно пам'ятати й сьогодні. Які історичні паралелі можна провести між трагедіями Базару-1921 та Іловайськом-2014 та про що мріє московський диктатор, споглядаючи фото з Ялтинської кнференції-1945  -  дізнавайтеся з нашої передачі.","media":null,"shorts":[{"id":"c5keAZ6Pzes","title":"Уроки для українців"}]},{"id":"kNV71EchdAk","kind":"video","cat":"history","title":"Забуттю не підвладно","date":"2026-11-26","min":19,"sec":1117,"text":"...Щохвилини - 17 селян, щогодини - більше тисячі, а кожної доби - 24 тисячі селян помирали в Україні у січні-травні 1933-го. Такою неймовірно високою була ціна, сплачена нашим народом за свою бездержавність. Так радянська система творила геноцид українців. І хоч між Голодомором і нинішньою війною - десятки літ, проте імперський намір той же: позбавити Україну права на існування. Колись забирали хліб, щоб нищити селянство. Нині несуть смерть ракетами й окупацією. Пам'ятай 33-й!","media":null,"shorts":[]},{"id":"VlBFOvq7X14","kind":"video","cat":"poetry","title":"Коли замовкли менуети","date":"2026-11-21","min":19,"sec":1141,"text":"Світ нині для українців, як ніколи, непередбачуваний, суперечливий, наповнений тривогами й радощами, смутком і надіями. А ще - світ повниться словами, і коли вони складаються у поетичні рядки, то він стає ближчим і теплішим. Навіть коли замовкають менуети романтики, які завжди підтримували емоційний стан особистості. Погляньмо на цей світ крізь призму поезії.","media":null,"shorts":[{"id":"37T3O5SeY4Q","title":"Світ у слові"}]},{"id":"JsN2SnhrDpY","kind":"video","cat":"people","title":"\"Буду жити за двох\"","date":"2026-11-14","min":26,"sec":1532,"text":"Чи можна жити за двох? Коли втрачаєш побратима, друга, рідну людину, мимоволі й виникає думка: треба жити за двох. Працювати, боротись, думати, діяти, воювати за двох. Але в піснях у передачі прозвучить не тільки ця думка. А яка іще і хто їх написав, ті пісні? Дивіться й слухайте!","media":null,"shorts":[{"id":"HhKDiWI3kIw","title":"Осінній сум"}]},{"id":"X2ykccySpuA","kind":"video","cat":"history","title":"Мої Соловки","date":"2026-11-07","min":24,"sec":1459,"text":"...Вам не спадало на думку, що Освєнцім починався на Соловках? Як не дивно! Бо в червні 1923 р.  \"урочисто\" й офіційно відчинив свою браму СЛОН. Що означає ця нетутешня абревіатура? Який зв'язок між Соловками й карельським урочищем Сандармох?  І що насамперед вражає того, хто мав можливість побувати на тому архіпелагові? Там у свій час побувала авторка передачі і ділиться враженнями.","media":null,"shorts":[{"id":"tdaRAdh11qM","title":"Драма Соловецьких островів"}]},{"id":"8KplmKmiy-Y","kind":"video","cat":"people","title":"Смерті не боюся!","date":"2026-10-31","min":24,"sec":1424,"text":"...Інтелект могутній і тонкий, поет-правдолюбець,  якому в психушці \"від КГБ\" поставили  незвичайний діагноз: патологічно чесний - це про Василя Стуса. Таких система не  терпіла! Тож поет очікувано й \"логічно\" опинився в брежнєвському ГУЛАГові. І там теж дратував кагебістів гідністю й незворушністю. Міг стати лауреатом Нобеля - не сталось. Прожив лише 47, як і Шевченко. І став символом українського духу, як і Кобзар.","media":null,"shorts":[{"id":"4kNtT3fhMR0","title":"Терпів за Україну."}]},{"id":"-M3Kt0U05xI","kind":"video","cat":"poetry","title":"Ну що, здавалося б, слова...","date":"2026-10-24","min":12,"sec":748,"text":"Геніальною поетичною біографією українського народу назвав кінокласик і письменник О.Довженко нашу мову. І в тій біографії немало сторінок драматичних , а то й трагічних. Науковці з ліку збилися, підраховуючи кількість заборон солов'їної. А вона жива!Сподіваємось, вам не \"какая разніца\"?","media":null,"shorts":[{"id":"dpZY5wrLHJw","title":"Загрози солов'їній?"}]},{"id":"E3vWaDjeEJM","kind":"video","cat":"history","title":"За нашу і вашу свободу","date":"2026-10-17","min":20,"sec":1180,"text":"Автори гасла, винесеного в назву передачі - поляки! Вони його проголосили майже 200 років тому на підтримку декабристів, і відтоді воно виринало в різні періоди боротьби наших сусідів за свободу. Сьогодні  стосунки України і Польщі дещо загострилися, - через історію! Прогорнемо її драматичні сторінки і покажемо, що й полякам є за що вибачатися перед українцями. І нагадаємо: зі сварок двох сусідніх народів зиск завжди мала тільки москва. Міркуймо!","media":null,"shorts":[{"id":"wrh538kI4a0","title":"Українці і поляки"}]},{"id":"s5e7yXVAWKI","kind":"video","cat":"history","title":"Головний зрадник та інші","date":"2026-10-10","min":20,"sec":1218,"text":"Значний успіх радянської розвідки - \"кембриджська п'ятірка\". Завербовані студенти й викладач, згодом посівши значні посади в міністерствах і навіть розвідці Великої Британії - вершки суспільства, аристократи, вони вірою і правдою служили ... комуністичній ідеї! А хто ж став головним зрадником холодної війни - і це вже було провалом розвідки ссср - і як йому вдалося вижити? Дивіться!","media":null,"shorts":[{"id":"RyJuOOvh588","title":"Радянська \"п'ятірка\" із Кембриджа"}]},{"id":"pWXgDMDx3Kw","kind":"video","cat":"months","title":"Промені ЖОВТНЯ","date":"2026-10-03","min":18,"sec":1068,"text":"Як змінив один із днів жовтня дуже далекого 1492 року світову цивілізацію і що ми з того маємо? А чому Сталін нищив УГКЦ, в той же час ініціюючи відновлення діяльності Російської церкви? Відповідь коротка й несподівана: москва боялася отих західняків із їхньою церквою. Вас має зацікавити й ланцюжок подій жовтня з теренів національно-визвольних змагань українців. Як Революція на граніті поклала початок українським революціям сучасної доби.","media":null,"shorts":[{"id":"hu7Zxi06vAQ","title":"Король Данило і Революція на граніті"}]},{"id":"-JvqNJNgA3I","kind":"video","cat":"poetry","title":"Меридіан любові","date":"2026-09-26","min":15,"sec":922,"text":"\"Чого являєшся мені у сні?\" - кому із закоханих не спадало на думку щось подібне! Вічну тему - про кохання - кожний із майстрів красного письменства подає по-своєму, неповторно, з непроминущими, щемкими емоціями, які западають в душу  і, буває, зігрівають її все життя. Запрошуємо доторкнутись до рядків вічної поезії про любов.","media":null,"shorts":[{"id":"uBv8i5x8vMY","title":"\"Вдалині від тебе...\""}]},{"id":"OZQnCcORwkE","kind":"video","cat":"poetry","title":"Пісня як життя","date":"2026-09-19","min":25,"sec":1480,"text":"Українців без пісні не уявити! У горі і в радості, на весіллі і в час останнього прощання, на бурякових гонах і на сибірських лісоповалах пісня допомагала українцям гідно переживати випробування долі.  Розповімо про знаних у нашому краї та за його межами композиторів, а про кого - дізнавайтеся з нашої передачі.  Згадаємо і незабутнього Володимира Івасюка, прем'єра \"Червоної рути\" якого відбулася у вересні 70-го.","media":null,"shorts":[{"id":"hC7hphclMAA","title":"Пісенні стежки"}]},{"id":"1T0qcoTsVdQ","kind":"video","cat":"native","title":"МІСТО НАД РОСАВОЮ","date":"2026-09-12","min":16,"sec":957,"text":"Хто ми, чиї сини, яких батьків діти?  На якій землі  живемо і чим вона славна?  Скільки цікавих сторінок умістив літопис Кагарлицького краю! Яку славу творили його уродженці! Зупинимося на окремих постатях, плодами розуму і рук яких користуємося ми  й сьогодні.  Що вважається візитівкою Кагарлика і куди варто повести гостя міста? Дізнавайтеся з нашої передачі.","media":null,"shorts":[{"id":"JPb0Brpbhko","title":"Візитівка рідного міста"}]},{"id":"OJm-qRqDGEQ","kind":"video","cat":"months","title":"Годинник ВЕРЕСНЯ","date":"2026-09-05","min":20,"sec":1210,"text":"Аж 135 років тому на землю Канади ступили перші українські емігранти, і канадці вельми цінують і цей факт, і внесок українців у розвиток Країни Кленового Листа. Ті ж українці-галичани зі здриганням згадують пацифікацію - чому, власне? А уявите війну, яка почалася 1 вересня, а закінчилася 2-го? Чому Василь Стус пішов засвіти рівно через 20 років після прем'єри \"Тіней забутих предків\"? Дивіться передачу - і дізнаєтеся.","media":null,"shorts":[{"id":"kABF5ZLyg2s","title":"Як поляки умиротворювали українців"}]},{"id":"qvHWx2t7Jbc","kind":"video","cat":"native","title":"Сторінка літопису","date":"2026-08-29","min":18,"sec":1056,"text":"Чи хтось нині  згадає, що вперше в новітній історії День Незалежності ми відзначали 16 липня 1991-го?  Якраз в 1-у річницю Декларації про державний суверенітет України. А чим ознаменувався той день в містечку Кагарлик на Київщині? Прапори яких кольорів майоріли на стягах Руського королівства і де ще в ХІХ ст. на території України підняли жовто-блакитне знамено? Гортаймо сторінки літопису!","media":null,"shorts":[{"id":"HdOeUKnlveM","title":"Колір суверенітету"}]},{"id":"2a6jXGa4uEw","kind":"video","cat":"history","title":"Ціна НЕЗАЛЕЖНОСТІ","date":"2026-08-22","min":17,"sec":993,"text":"Незалежна держава українців - то не тільки ХХ-ХХІ століття! Князь Данило Романович був коронований на князівство Руське у 1253 році. А гетьманом козацької держави найдовше був Мазепа. Український козак Орлик став автором першої в світі конституції. Окрім такої інформації, запропонуємо вам також кадри до теми незалежності вже із сучасних реалій воєнного стану.","media":null,"shorts":[{"id":"21J9tIasFaE","title":"Чи була Русь незалежною"}]},{"id":"q-2bUKMGR7Q","kind":"video","cat":"history","title":"Таємниці українського космосу","date":"2026-08-15","min":27,"sec":1626,"text":"Хто за 50 літ до Гагаріна теоретично підкорив міжпланетний простір? А вам відомо, образ якого українця увічнено в Залі слави на космодромі Канаверал у США? І як фатально вплинуло НКВС на долю фундатора космічної ери людства? За яких обставин у космосі вперше пролунала пісня, і була вона українською? Це все - про український космос!","media":null,"shorts":[{"id":"yR8emaeT5gc","title":"Пісня в космосі - УКРАЇНСЬКОЮ!"}]},{"id":"kZQQsAT7hqk","kind":"video","cat":"people","title":"В чужій вишиванці","date":"2026-08-08","min":18,"sec":1093,"text":"\"Ходячою енциклопедією\" називали в гімназії сина сільського коваля. Наступні покоління освіченої публіки дали поетові-борцю промовисте ймення \"Каменяр\". Іван Франко написав 6 тис. праць на цілих сто томів, знав 14 мов, був генієм української нації, але не дожив і до 60 років. Саме він запровадив моду вбиратися у вишиванку з піджаком,  а поховали його в чужій вишиванці! Чому так сталося? Дізнавайтеся!","media":null,"shorts":[{"id":"Tth9HYqKtrc","title":"\"Ходяча енциклопедія\""}]},{"id":"Sutcemz6zWI","kind":"video","cat":"months","title":"Кроки СЕРПНЯ","date":"2026-08-01","min":15,"sec":895,"text":"\"Украинский вопрос окончится, когда я уничтожу эту хибарку на углу Кузнечной и Жилянской\", - сказав Київський генерал-губернатор Михайло Чертков. Володар Кагарлика виявився ще тим українофобом, бо в \"хибарці\" жив один з провісників української ідентичності Володимир АнтонОвич. Скільки років просидів у камері-келії на Соловках останній кошовий Січі Калнишевський? Чому Франка поховали в чужій вишиванці? Ми розповімо.","media":null,"shorts":[{"id":"W0g8yeFeoC8","title":"Коли ж закінчиться \"украинский вопрос\"?"}]},{"id":"HjDJFcdjorE","kind":"video","cat":"history","title":"Шпигун на мільярди","date":"2026-07-25","min":16,"sec":982,"text":"Розвідники, шпигуни, агенти, резиденти... Багатий синонімічний ряд для позначення однієї діяльності! А що ви знаєте про найбільш оплачуваного агента-розвідника часів \"холодної війни\"?  У 2014-му його портрет прикрасив стіни офісу ЦРУ в США,  - парадокс, але це - фото росіянина, якого з повним правом можна назвати не тільки шпигуном на мільярди, але й зрадником. Чому він докотився до життя такого, як склалася його доля і як його вирахувало КДБ - дивіться!","media":null,"shorts":[{"id":"8eP9Aje82P4","title":"Найдорожчий шпигун ХХ століття"}]},{"id":"q1zxWPyX9kA","kind":"video","cat":"people","title":"Повернення із забуття","date":"2026-07-18","min":7,"sec":403,"text":"Лише розпад Союзу дав нам можливість пізнати Олену Телігу - непересічну поетесу, пристрасну публіцистку, палку патріотку. Бо ж загинула не з вигуком \"За Сталіна!\", а з молитвою за Україну, і не під червоним прапором, а під синьо-жовтим. Як зманіжена панночка перетворилася на націоналістку, що повела за собою інших і в чому полягав ідеалізм Олени та її побратимів? Дізнавайтеся на нашому каналі.","media":null,"shorts":[{"id":"c6ueJoK-KKk","title":"Повернення із забуття"}]},{"id":"8x4auOWMi-c","kind":"video","cat":"history","title":"Нерозгадана ТАЄМНИЦЯ","date":"2026-07-11","min":18,"sec":1101,"text":"...Ще не існувало єгипетської цивілізації, яку ми вважали чи не найдавнішою, до спорудження піраміди Хеопса лишалося півтори тисячі років, у Європі люди жили в глухих печерах, а на берегах Дніпра жили та розвивалися міста, де в трьох тисячах будинків жили по 15 тисяч мешканців! І було це у VІ-ІV тисячоліттях ДО нашої ери! І були це трипільці, далекі наші пращури. Ви дізнаєтесь, що сталося з їхньою цивілізацією і куди поділися славнозвісні трипільці.","media":null,"shorts":[{"id":"4Kfh19amK80","title":"Нерозгадана ТАЄМНИЦЯ"}]},{"id":"i7bNZm4X6-w","kind":"video","cat":"months","title":"Калейдоскоп ЛИПНЯ","date":"2026-07-04","min":21,"sec":1267,"text":"\"Никакого особенного малоросийского наречия не было, нет и быть не может!\" Хто й коли посмів так сказати про нашу мову?! Що поєднує націоналістку-поетесу Олену Телігу, письменника Василя Барку і художника Івана-Валентина Задорожнього? Крім відповідей на ці питання, ви дізнаєтеся також, як злочини більшовиків минулого століття перегукуються з трагедіями нинішньої російсько-української війни.","media":null,"shorts":[{"id":"o9V5NvlUSmQ","title":"Калейдоскоп ЛИПНЯ"}]},{"id":"4eTfsBPedZU","kind":"video","cat":"history","title":"Знахідка століття","date":"2026-06-28","min":17,"sec":998,"text":"Можете уявити, щоб Всесвіт опинився ... на грудях?  І цим Всесвітом виявилась золота скіфська пектораль - знахідка століття, яка й через 55 літ після розкопок дає поживу для досліджень історикам та археологам.  А віднайшов безцінний експонат колишній кочегар, але - мрійник і впертий дослідник Борис Мозолевський. Як пектораль порятувала його від мордовських таборів і чому він був під пильним оком КДБ - дивіться в нашій передачі.","media":null,"shorts":[{"id":"0EoxClDHA6I","title":"Всесвіт на грудях"}]},{"id":"oOd4A-FZIlY","kind":"video","cat":"poetry","title":"Рядки, обпалені війною","date":"2026-06-20","min":20,"sec":1175,"text":"Відходить покоління Другої світової - ті, хто воював, відбудовував, пережив... Та залишаються рядки сучасників тих буремних подій, обпалені війною. А з іншого боку, що вам говорять імена Олекси Береста, Кузьми Дерев'янка, Майкла Стренка? А це ж українці, які ставили вагомі, останні крапки в ході Другої світової! А про паралелі між тією війною і нинішньою  російсько-українською, а також про закономірність у розпаді імперій дізнавайтеся з нашої передачі.","media":null,"shorts":[{"id":"8KN0hnzHVyc","title":"Чи \"победили бы\" без українців у Другу світову?"}]},{"id":"fKLjUVUwDNM","kind":"video","cat":"native","title":"МУЗЕЙ в ХАТІ","date":"2026-06-13","min":24,"sec":1459,"text":"У слів \"музей\" і \"муза\" спільний корінь. А які ж музи \"оселилися\" в звичайній понадстолітній сільській хаті, котра являє собою музей? Багату колекцію артефактів зібрав академік-банкір, доктор наук, а головне - краєзнавець, який у цій хаті колись народився! Хто він і що його спонукало до історичних пошуків? Про цього героя передачі та інші цікаві постаті дивіться у нашому відео.","media":null,"shorts":[{"id":"I-5iYTJWzLY","title":"Музей у хаті"},{"id":"K1wp82gkeOA","title":"Музей у хаті?"}]},{"id":"ftTSj-mT-S4","kind":"video","cat":"months","title":"Годинник ЧЕРВНЯ","date":"2026-06-06","min":17,"sec":1021,"text":"\"Не пощастило нашому народу: дав Бог сусідів, ласих до нашесть\". Як цей рядок Ліни Костенко озивається в сьогоднішніх реаліях нашої історії.  Чи можете уявити, щоб \"гостинно\" відчинили свої двері для певних категорій людей - Соловки і який стосунок це має до ГУЛАГу.  Вам не розповідали, що освіта в срср півтора десятка літ була частково платною? Ми - розповімо! Чому Сталін не приймав Парад перемоги 45-го року і чим позначена ця подія - дивіться на каналі \"Життєворот\".","media":null,"shorts":[{"id":"ANDBBrhL-XY","title":"Чому впав монстр"}]},{"id":"K9kdP6cAqSw","kind":"video","cat":"history","title":"На  майдані коло церкви","date":"2026-05-30","min":22,"sec":1298,"text":"Московська церква, молодша за Українську на 460 років, сама себе проголосила матір'ю Української церкви і шукала способу позбутися Київського старшинства. Та подія 1686 року і досі має вплив на релігійну громаду містечка Кагарлик на Київщині. А люди, віряни - їм байдуже чи ні, що московська церква є по суті форпостом руского міра в краї?  Наскільки типово це для України загалом? Про це й не тільки - в нашій передачі.","media":null,"shorts":[{"id":"ZcORFMknFyY","title":"То ПЦУ  чи  УПЦ  мп?"}]},{"id":"FrMRIQzj12U","kind":"video","cat":"history","title":"Хто вони, українські герої?","date":"2026-05-23","min":24,"sec":1412,"text":"Вони такі різні, українські герої: лицарі Русі й козаки Гетьманщини, вояки УНР і УПА, шістдесятники, Герої Небесної Сотні і сучасної російсько-української війни. Що їх єднає окрім того, що вони ставили свободу свого народу і омріяну Українську державу вище особистих інтересів і навіть над життя? Те, що московія, потім росія і срср, а тепер знов росія прагнули їх знищити! Кого саме? Чому ще ми їх маємо шанувати і що вони писали власною кров'ю на стінах в'язниць - дивіться в нашій передачі.","media":null,"shorts":[{"id":"AdiijaXPyFQ","title":"Для нас - герої, сусіду - вороги"}]},{"id":"2MzLX0Kab2E","kind":"video","cat":"history","title":"Слов'яни і агресори","date":"2026-05-16","min":21,"sec":1247,"text":"Слов'янство московитів, спільна колиска трьох братніх народів і Київ як \"мать городов русских\" - то все міфи! Росіянці до того всього не туляться. А справа в їхньому панславізмі і незмінній політиці злодійства (вкрасти нашу історію) і приниження (нашого народу). Браття-слов'яни, знаймо історію свого народу і не даваймося на маніпуляції ворога, який має угро-фінські корені.","media":null,"shorts":[{"id":"iRvehk8meac","title":"Ми - слов'яни. А як агресор?"}]},{"id":"oYlLO9nbu08","kind":"video","cat":"history","title":"ПОБЄДА чи ПЕРЕМОГА?","date":"2026-05-09","min":26,"sec":1547,"text":"\"Вєлікая Атєчєствєнная\" - остання барикада-міф кремлівської пропаганди, а міфи варто розвінчувати! Що вам відомо про злочини радянської системи у часи Другої світової? Скільки національностей срср воювали в рядах німецького вермахту ПРОТИ  радянського союзу?  РОА Власова билася з червоною армією під прапором нинішньої росфедерації, а московія звинувачує Україну в нацизмі?! Дивімось передачу і міркуймо.","media":null,"shorts":[{"id":"_aKtcSi6Wrg","title":"Про міфи ДРУГОЇ СВІТОВОЇ"}]},{"id":"MWKWXNoWFCs","kind":"video","cat":"months","title":"Калейдоскоп ТРАВНЯ","date":"2026-05-02","min":26,"sec":1586,"text":"Першотравень - свято комуністичне, радянське - чи ні? Як синьо-жовтий \"буржуазно-націоналістичний\" прапор майорів над святковим Києвом і чому так налякалось КГБ?  Гадаєте, слово \"Січ\" стосується лише Запорожжя? А от і ні! А коли ж з'явилася новоявлена Січ та хто в нашій історії сказав \"Па хахлам пройдьом\"?  Депортація кримчан, українців, інших народів - маркер національної політики срср. Ви дізнаєтеся, де ж перебуває громадянська свідомість і яке це має значення для суспільства. Дізнавайтеся більше!","media":null,"shorts":[{"id":"D4FDGqxaZbI","title":"Годинник ТРАВНЯ"}]},{"id":"pi-Db_6CdP0","kind":"video","cat":"history","title":"Полинова зоря","date":"2026-04-25","min":33,"sec":1958,"text":"Сорок літ минуло після Чорнобильської катастрофи. Що відбувається в зоні відчуження? Ведуча каналу розповість глядачам про свої враження від перебування в зоні, куди вона в свій час рушила спеціально для підготовки відеофільму. На відміну від Прип'яті, Чорнобиль - зовсім не місто-привид, там триває життя. Хто й навіщо там мешкає? А чому місто назвали Чорнобилем? Дізнавайтеся з нашої передачі.","media":null,"shorts":[{"id":"1FMnAkEBqhQ","title":"Спадок немирного атома"}]},{"id":"S3NGKpCsaxc","kind":"video","cat":"poetry","title":"Весна без тебе","date":"2026-04-18","min":12,"sec":708,"text":"Все в наших руках! Від нас залежить, чи розквітне в душі весна, чи пануватиме в ній зимовий холод. Прислухайтесь до свого серця, придивіться до \"знаків\",  які вам посилає доля. А допомогти вам у цьому покликані поетичні рядки авторки передачі, споглядальні чи філософські. Ви їх просто послухайте.","media":null,"shorts":[]},{"id":"0P9y1muXdB4","kind":"video","cat":"holiday","title":"Наш ВЕЛИКДЕНЬ","date":"2026-04-11","min":17,"sec":1019,"text":"На Великдень християни святкують Воскресіння Ісуса Христа, а чому його ще звуть Пасхою? Вам відомо, що таке будз і цвібак?  Чому в родині Івана Франка готували дві паски. Чим займалися сини Василя Стефаника перед Великоднем? Як святкують Великдень християни Японії.","media":null,"shorts":[{"id":"gWEbKkmA4ac","title":"Писанкові МОТИВИ"}]},{"id":"n_JDxpplybE","kind":"video","cat":"months","title":"Палітра КВІТНЯ","date":"2026-04-04","min":28,"sec":1679,"text":"Українці  дивують непередбачуваністю й жертовністю, ідеалізмом і впертістю, послідовністю в служінні ідеї. Хто й чому визнав Орлика гетьманом після смерті Мазепи? Гоголь - письменник український чи російський? Уявіть: понад 100 років тому в Галичині боролись за чесні вибори! Навіщо й коли енкаведисти розстріляли десятки тисяч польської еліти? Американка з українською душею була заборонена в срср, а тепер?","media":null,"shorts":[{"id":"a3lMaBCRC2c","title":"Квітневі тези"}]},{"id":"wNu4I4ijXUM","kind":"video","cat":"poetry","title":"\"Моя нерозлучна утіха\"","date":"2026-03-28","min":23,"sec":1380,"text":"Пісня і бандура - рідні сестри, але - тільки в Україні.  Чим відрізняється кобза від бандури. Чому так ненавиділи кобзарів та лірників і польські королі, і радянські можновладці? Як можна репресувати музичні інструменти. Тарас Компаніченко - в когорті народних співців, і грає, і співає, і воює.","media":null,"shorts":[{"id":"ynN54eQbs4s","title":"Один із символів України"}]},{"id":"bnV-V-fo4v4","kind":"video","cat":"history","title":"Здобути Українську державу!","date":"2026-03-21","min":23,"sec":1365,"text":"Українці здобували свою державу понад три століття, а ворог все той же... Чи можна бути вершителем власної долі, не уособлюючи себе зі своїм народом?  Які завдання ставила собі бойова підпільна структура, борючись за державність, і хто саме тому й став особистим ворогом Сталіна. Декалог націоналістів став гаслом сучасних українських захисників.","media":null,"shorts":[{"id":"CX_89D-Q24Y","title":"Маловідома ОУН"}]},{"id":"er3LgreG82A","kind":"video","cat":"history","title":"Подвиг на Срібній землі","date":"2026-03-14","min":24,"sec":1465,"text":"Де розташована Срібна земля і чому її так назвали? А що вам відомо про коротку й трагічну історію української держави - Карпатської України і хто доклався до її знищення? Руки НКВС дотяглися до Августина Волошина - президента молодої держави, і тому так фатально склалася його доля. Як загинули пів тисячі карпатських січовиків і хто їх знищував. Пізнаваймо власну історію!","media":null,"shorts":[{"id":"yovDBTJ4s_s","title":"Що ви знаєте про Срібну землю?"}]},{"id":"vYZiC-1m8pE","kind":"video","cat":"months","title":"Годинник БЕРЕЗНЯ","date":"2026-03-07","min":21,"sec":1260,"text":"Що поєднує Шевченка, Чубинського і Вербицького і де похований автор музики українського Славня? Корюківська трагедія як один з маркерів моральності радянської системи: що ж сталося в селищі на Чернігівщині і на кому частково лежить провина? Черчілль і наші реалії: як вони співвідносяться? Чи дотримуємось заповідей Міхновського  - автора терміну \"самостійна Україна\", а 8 Березня - чи радянське насправді свято?  Залишайтеся з нами, і знатимете більше.","media":null,"shorts":[{"id":"ufMWOfDBWww","title":"Березневі цікавинки"}]},{"id":"TrRpbTs0BwU","kind":"video","cat":"native","title":"ЛЕГЕНДИ  Болдиних гір - 2","date":"2026-02-28","min":12,"sec":700,"text":"Сакральне для чернігівців місце назвали Болдиними горами - чому? Вас здивують і зачарують зворушливі міські краєвиди і загадкові печери, сенсаційне відкриття археологів і величні храми Чернігова. Який зв'язок між Святошином у Києві і підземеллям Іллінського монастиря? Продовжуємо знайомити глядача з унікальними легендами міста і його архітектурних пам'яток.","media":null,"shorts":[]},{"id":"GRfXCZOSY8A","kind":"video","cat":"native","title":"МАЙДАН  місцевого значення","date":"2026-02-21","min":32,"sec":1946,"text":"Майдани - ще один маркер того, що Україна - не росія.  Що є рушієм нашого поступу в Європу і що показав Майдан 2014 року? Чи виконав він свої завдання і який вплив мав на подальшу історію України.  Люди Кагарлицького Євромайдану: і звитяга, і ганьба.","media":null,"shorts":[{"id":"PD3mEQbGvAo","title":"Чому Україна - не росія"}]},{"id":"VqYscm1pvOs","kind":"video","cat":"native","title":"Легенди Болдиних гір","date":"2026-02-14","min":12,"sec":700,"text":"Безліч легенд, історичні пам'ятки, велич минулого - і це все про Чернігів! Де, ви гадаєте, розташований найдавніший собор від часів Київської Русі? Кривава боротьба синів Володимира Великого за київський престол і один з найвеличніших храмів Чернігова: який між ними зв'язок?  А ви знаєте, що таке омфалій і кого чи що чернігівці любовно звуть Катеринкою? Дізнавайтеся на каналі \"Життєворот\".","media":null,"shorts":[{"id":"xJ1o47qk0rQ","title":"Легенди Болдиних гір"}]},{"id":"u96OF6VwLLM","kind":"video","cat":"months","title":"Годинник ЛЮТОГО","date":"2026-02-07","min":18,"sec":1100,"text":"Звитяга отаманів Холодного Яру і їхній останній бій: відчайдушність і героїзм. Сталінград - корінний перелом у Другій світовій. Афганська війна, з якої росія не зуміла видобути уроків, - а ми, українці? Як в срср намагались надати українській мові статусу державної і що з того вийшло. Слава і падіння Кагарлицького цукрозаводу: на чиїй совісті?","media":null,"shorts":[{"id":"srkZ8RW4AWI","title":"Годинник ЛЮТОГО"}]},{"id":"vtkyyhCnxPw","kind":"video","cat":"holiday","title":"ХРАМ МИРУ","date":"2026-01-31","min":18,"sec":1109,"text":"Де розташований Храм Миру і що цікавого ми там почули й побачили. Що для вас є християнськими цінностями і якою є думка щодо цього в Оксани Білозір? Як чиновники співали колядок і навіть \"Отче наш\".  Що це за каста така - управлінці-християни?","media":null,"shorts":[{"id":"WpH2RLnXwwk","title":"МИ БУЛИ в ХРАМІ МИРУ"}]},{"id":"Zzj0Z-R94-I","kind":"video","cat":"history","title":"Терор із шістьма нулями","date":"2026-01-23","min":26,"sec":1532,"text":"Голокост - це не тільки з історії єврейського народу, а й частина історії народу українського. Скільки євреїв планували знищити нацисти і як замітали сліди злочинів. Один із символів Голокосту - Освенцим, а вам не спадало на думку, що починався він на Соловках? Паралелі істоірї: чи реалізувалося \"остатОчне вирішення єврейського питання\", а між тим рашисти намагаються остатОчно вирішити питання українське.","media":null,"shorts":[{"id":"2j-gOpkVWn8","title":"Уроки Голокосту для українців"}]},{"id":"0hIeiEPTttg","kind":"video","cat":"history","title":"Передзвони Соборності","date":"2026-01-16","min":22,"sec":1322,"text":"Що означає Соборність і чи з'являлась на нашій землі вона в попередні епохи? Які уроки українці так і не видобули з дати 22 січня. Чому Акт злуки виявився більшою мірою декларативним документом? Чи знали ви, що гібридна війна московії проти України  не є винаходом ХХІ століття?","media":null,"shorts":[{"id":"zg3dP5LLo50","title":"Соборність: уроки історії"}]},{"id":"zt4-qFjMXRQ","kind":"video","cat":"holiday","title":"Арештована Коляда  або Операція \"Блок\"","date":"2026-01-09","min":19,"sec":1114,"text":"Як Коляда-1972 опинилася під арештом.  Заборона відзначення народних свят як вияв страху КДБ перед українською ідеєю? Що таке самвидав, або за поширення правди - за грати! Як колядники перетворилися на дисидентів.","media":null,"shorts":[{"id":"A1XSYIrP3Bc","title":"Операція \"Блок\""}]},{"id":"T_qzXgm3L_0","kind":"video","cat":"people","title":"Українське диво","date":"2026-01-02","min":21,"sec":1278,"text":"Яке диво сталося в Італії в 1960 році і чому його назвали українським? Диво-династію явила світові історія нашої держави! Чи чули ви щось про народний симиренківський капіталізм? А з якої тумбочки Тарас Шевченко брав гроші на \"Кобзар\"  у кожну хату? Чому доля родини Симиренків у ХХ ст. виявилася трагічною і до чого тут ренет Симиренка? Дізнавайтеся на нашому каналі.","media":null,"shorts":[{"id":"p_k0R-qp3ac","title":"Дивовижний ренет"}]},{"id":"kF6VsZXAkQQ","kind":"video","cat":"people","title":"Спадкоємці Бандери","date":"2025-12-31","min":21,"sec":1272,"text":"Невідомі сторінки життєпису Провідника ОУН і його родини. Трагедія братів і сестер Бандери. Чи співпрацював він з нацистами? Сьогодні він був би \"багатим\" дідусем. А ви знали, що взагалі-то Степан Андрійович Бандера живе ... в Канаді?","media":null,"shorts":[{"id":"viR1B89kj8M","title":"Спадкоємці Бандери"}]},{"id":"NY-VLfK2mFM","kind":"video","cat":"people","title":"Пам'ять серця","date":"2025-12-29","min":31,"sec":1844,"text":"Афіші із зображенням нашого героя у 1939-41 рр. прикрашали кінотеатри Ленінграда, його іменем названо вулицю в його рідному місті, а також і школу. Є премія Кагарлицької міської ради його імені. Вважалося, що він загинув на фінській війні, а він, ветеран 2-ї Світової, пішов у театр Франка, де прослужив до кінця життя, хоч мав і успішні ролі в кіно. І все це - про народного артиста України, уродженця Кагарлика Василя Дашенка! Дізнавайтеся більше - від нас.","media":null,"shorts":[{"id":"CWwh4m5fRSE","title":"Пам'ять серця"}]},{"id":"4EjdTKrDBJw","kind":"video","cat":"holiday","title":"Новорічні історії","date":"2025-12-27","min":18,"sec":1080,"text":"Чому українці зустрічають Новий рік двічі і звідки пішла ялинкова традиція на свято. Несподівана \"реабілітація\" новорічної ялинки після її суворої заборони. Генсеки вітали, а люди очікували півночі. Де й чому під Новий рік вулицями водять слонів, а де чекають овечку. Дізнаваймося більше про улюблене свято!","media":null,"shorts":[{"id":"HTi76VebhrU","title":"Новорічні історії"}]},{"id":"2ebvGmwEmXA","kind":"video","cat":"holiday","title":"Наше Різдво","date":"2025-12-20","min":23,"sec":1407,"text":"Українська традиція, освячена віками. Де можна побачити шопку, якій 125 років? Як під час світової війни сталося Різдвяне диво.  \"Нова радість стала, як УПА постала!\"  Незламні українці навіть в ГУЛАГу колядували!  Святвечір в житті видатних українців.","media":null,"shorts":[{"id":"3_Yz0TONomo","title":"Наше Різдво"}]},{"id":"tH47XoIZc1A","kind":"video","cat":"people","title":"Тиша і грім Василя Симоненка","date":"2025-12-13","min":20,"sec":1221,"text":"Хто назвав  Симоненка витязем молодої української поезії? Чого не могла пробачити поетові радянська система. У київському Клубі творчої молоді починався шлях ряду шістдесятників. Чому таким коротким виявилося життя Василя Симоненка?  Чи мав поет стосунок до дисидентів?","media":null,"shorts":[{"id":"q9_OMjWwKy8","title":"Тиша і грім Василя Симоненка"}]},{"id":"n4qVbVVj1Us","kind":"video","cat":"people","title":"Філософ у сірій свиті","date":"2025-12-06","min":21,"sec":1272,"text":"Він міг лишитися в Європі, зробити кар'єру в столиці імперії, але повернувся в Україну, - чому? У кожного століття - свій Григорій Сковорода.  Через що \"сопілка і вівця дорожчі царського вінця\"? Які слова були головними у філософії Сковороди. Філософ світового рівня і його вплив на митців України і московії.","media":null,"shorts":[{"id":"FHpqQs4C5lk","title":"Філософ у сірій свиті"}]},{"id":"rzsrFr2O-zk","kind":"video","cat":"months","title":"Колесо грудня","date":"2025-12-02","min":22,"sec":1328,"text":"Літопис грудня рясніє цікавими подіями і постатями. Кого з великих українців світ ловив, та не піймав? Як \"Під золотою зіркою\" українці винайшли гас і чому він довго не знаходив свого застосування. Що стало точкою відліку в трагедії Голодомору? Як 150-мільйонний срср не переміг 5-мільйонну Фінляндію. \"Перестройка\" допомогла легалізувати УГКЦ.","media":null,"shorts":[]},{"id":"cBHoXdWLC2k","kind":"video","cat":"history","title":"Запали свічку!","date":"2025-11-30","min":20,"sec":1214,"text":"Трагедія небачених масштабів. Голод-33  як фаза чергової війни московії проти України. Щоб світ знав: хто вони, люди правди, і яку ціну заплатили за ту правду? Голод і мова: чому зросійщені український Південь і Донбас. А ви знали, що ідея пошановувати жертв Голодомору прийшла від ... американця?","media":null,"shorts":[{"id":"LIHsjiNRKPk","title":"Запали свічку!"}]},{"id":"1HTQR-o6YEs","kind":"video","cat":"months","title":"Колесо історії. Листопад","date":"2025-11-25","min":20,"sec":1191,"text":"Прогорнемо історичний календар листопада: що прикметного й важливого відбувалося цього місяця. Український фільм \"Земля\"  увійшов у топ-10 фільмів усіх часів і народів, а його автора поховали в чужій землі, - чому так сталося?  Як блефував Янукович, прибувши до Вільнюса, - і спричинив драму і в Україні, і в своєму житті. Хто із знаних українців знайшов вічний спокій аж через 16 років по смерті? Голод-33: пам'ятати, щоб не повторилося.","media":null,"shorts":[]},{"id":"OYO4nfj9-Nw","kind":"video","cat":"history","title":"Як тебе не любити...","date":"2025-11-22","min":14,"sec":815,"text":"Скільки років нашій столиці, а скільки - її славню? Чому Києво-Могилянська Академія так зветься. Як загинули найдавніші пам'ятки архітектури Русі і хто в тому винен.  Визволення дорогою ціною. Наскільки київське метро молодше від лондонського. Дата жовтневого перевороту - сакральна в історії Києва?","media":null,"shorts":[{"id":"oxLHrfprgCE","title":"Як тебе не любити..."}]},{"id":"eRg7wicI8cM","kind":"video","cat":"history","title":"Історія радіо і телебачення","date":"2025-11-16","min":17,"sec":1010,"text":"Телерадіолітопис  - віддзеркалення історії України. Чому по радіо прозвучало \"Алло\"? Яку роль зіграв Сталін у розвитку української телевізії. Сторінки літопису студії \"ТБ Кагарлик\" і свобода слова. Чи бажана Україна в ЄС без демократї і вільних ЗМІ?","media":null,"shorts":[{"id":"Dbf1dpXxjvU","title":"Історія радіо і телебачення"}]},{"id":"13LrSE_2oGE","kind":"video","cat":"months","title":"Годинник епох:  листопадовий чин.","date":"2025-11-11","min":34,"sec":2035,"text":"Пройдімося слідами подій, що відбувалися на початку листопада у різні історичні епохи. Як сталося, що вірний помічник Богдана Хмельницького - Іван Виговський був розстріляний? Чому Маркіяна Шашкевича звуть будителем галичан і що ж такого він встиг зробити за своє коротке життя? А чи може бути  \"листопадова весна\" ? Виявляється, що у Львові - може!  Українці бережуть пам'ять про Розстріляне Відродження. Так хто ж підірвав центр Києва у 1941-му? Дізнаваймося на нашому каналі!","media":null,"shorts":[]},{"id":"d4BMpK0-CYc","kind":"video","cat":"history","title":"Вони розбудили мільйони","date":"2025-11-09","min":20,"sec":1189,"text":"Права людини і свобода слова - не для народів срср? Літопис боротьби шістдесятників починався в Гельсінкі. Яке відношення автор водневої бомби мав до українських дисидентів. Вердикт кгб: \"патологічно чесний\", - про кого він? Дорога ціна, яку сплатили люди світла за свою позицію.","media":null,"shorts":[]},{"id":"0Qhwn2YsTYs","kind":"video","cat":"history","title":"Розстріляна нація","date":"2025-11-02","min":14,"sec":828,"text":"Що ми називаємо \"розстріляним відродженням\"? Соловки - край московської величі і української трагедії. Розстріл як подарунок нквс радянському уряду до 20-річчя Жовтня. Етапи знищення української нації в радянській державі. Від авторитаризму репресій - один крок.","media":null,"shorts":[{"id":"YEOj5zt-9SU","title":"Вони розбудили мільйони"}]},{"id":"MWFj7Vow5ec","kind":"video","cat":"poetry","title":"Осінні акорди","date":"2025-10-30","min":18,"sec":1096,"text":"Чим починається у вас осінній день? \"Я для тебе буду красивою\", - хто так впевнено звертався до свого кохання? \"Живе на землі, сама не літає, а крила має!\" - про кого так піднесено писала лірична і водночас незламна Ліна Костенко?  \"Хай Україну чаша ся мине\", - що мала на увазі поетеса і чи оминула нас та зловісна чаша?  Щоб відповісти на ці питання, мандруймо осінніми стежками!","media":null,"shorts":[]},{"id":"1djzpAK1gIY","kind":"video","cat":"history","title":"Люби, Боже, правду","date":"2025-10-26","min":17,"sec":1026,"text":"Віра - один з факторів ідентичності нації? Чому Київську митрополію української церкви називали неканонічною. Як наша церква потрапила у московську пастку. Чому  російська православна церква не відпускає свою паству в Україні.  Чи варто українським вірянам ходити до церкви, яка благословляє російську агресію?","media":null,"shorts":[]},{"id":"cebi_RtY2w4","kind":"video","cat":"history","title":"\"Телячі\" вагони на схід","date":"2025-10-19","min":14,"sec":844,"text":"Гортаємо далі маловідомі сторінки окупації і зросійщення українців радянською імперією. Якою була головна мета операції \"Захід\"? Кого, куди і навіщо везли у \"телячих\" вагонах. Що стало одним з факторів згортання діяльності УПА? Радянська влада вдалася до традиційного \"вирішення національного питання\": депортацій.","media":null,"shorts":[]},{"id":"QO7F4q7-dsE","kind":"video","cat":"history","title":"Армія нескорених","date":"2025-10-14","min":7,"sec":431,"text":"Феномен української історії. Скільки вояків пройшло через УПА?  Як націоналісти були бізнесменами. Хто заступив Романа Шухевича на посту Головнокомандувача  упівців. Чи перемогла, врешті, УПА в історичному контексті?","media":null,"shorts":[]},{"id":"j7xN-lw8i14","kind":"video","cat":"people","title":"Життя, віддане свободі","date":"2025-10-12","min":16,"sec":954,"text":"Чому  через сім десятків літ по смерті Провідника  ОУН Україна заспівала \"Батько наш - Бандера\"? Чи міг він бути нацистським посіпакою, якщо сидів у нацистському концтаборі ?  Він свідомо прийняв вирок смерті. Якою виявилася найбільша помилка кгб.  Атентат як засіб героїзації Бандери.","media":null,"shorts":[]},{"id":"X0kmrTsUDmQ","kind":"video","cat":"people","title":"Козак, який випередив свій час","date":"2025-10-05","min":17,"sec":1003,"text":"Мазепинський \"міністр закордонних справ\" - права рука гетьмана. Конституція Орлика - перший у світі подібний документ, який випередив свій час. Союзники і вороги Війська Запорозького. Нетлінна пам'ятка української цивілізації.","media":null,"shorts":[]},{"id":"Qn1zJrM4Mm4","kind":"video","cat":"history","title":"Канадські українці.","date":"2025-09-28","min":13,"sec":795,"text":"Чому українці емігрували, а їм ще й давали землю задарма. Чи можна відмовитися бути бідним і стати мільйонером? Неоціненний внесок українців у розвиток Канади. Де найбільша українська діаспора.","media":null,"shorts":[]},{"id":"Y1Z0MQapQnc","kind":"video","cat":"history","title":"День народження гривні","date":"2025-09-21","min":16,"sec":967,"text":"Хто назвав гривню найкрасивішою валютою? Скільки років слову \"гривня\". Де і коли друкували українську лаюту. Як ставилися до грошей відомі персони.","media":null,"shorts":[]},{"id":"Eyb5nIdGxCU","kind":"video","cat":"history","title":"Нескорене українське кіно","date":"2025-09-14","min":15,"sec":895,"text":"Кого назвали українським Люм'єром. Українське кіно у фокусі кремлівських ідеологів.  Фільми як щеплення від ампутації пам'яті. Шістдесятництво починалося в кіно?","media":null,"shorts":[]},{"id":"WnJFVW4oauQ","kind":"video","cat":"history","title":"Остання барикада москви","date":"2025-09-07","min":15,"sec":914,"text":"Виявляється, Друга світова формально триває? Чи є він - позитивний обраz  росії. Балтія, Кенігсберг, Тува, Курили - этапы большого пути. Остання барикада - щит прикриття злочинів радянської імперії.","media":null,"shorts":[]},{"id":"YPIfcLKJ7ZA","kind":"video","cat":"people","title":"Геній без вишиванки","date":"2025-08-31","min":19,"sec":1140,"text":"Іван Франко - постать велична і трагічна. Чому в срср не видали 100-томника Франка. Кому тричі \"являлася любов\"?  \"Вічний революціонер\", лірик, науковець, драматург.","media":null,"shorts":[]},{"id":"bY6NM-Zqjx0","kind":"video","cat":"history","title":"Незалежність не впала з неба — її вибороли!","date":"2025-08-24","min":16,"sec":980,"text":"У цьому випуску \"Життєвороту\" ми відкриваємо маловідомі сторінки боротьби України за незалежність. Скільки разів Україна проголошувала незалежність у ХХ столітті? Як жовто-синій прапор майорів ще в 1848 році? Чому лідери Заходу не хотіли відпускати Україну з Радянського Союзу? І як саме українська дипломатія змусила світ визнати нашу державу?\n\n📆 Ми згадаємо ключові події:\n— 22 січня 1918 – Четвертий Універсал\n— 1939 – проголошення Карпатської України\n— 30 червня 1941 – акт відновлення державності у Львові\n— 24 серпня 1991 – Акт проголошення незалежності\n— 1 грудня 1991 – історичний референдум\n\n🎙️ Випуск насичений цитатами Ліни Костенко, В’ячеслава Чорновола, історичними фактами та паралелями з Німеччиною і Японією.\n\n🔥 Це відео — не лише хроніка, а й заклик до національної свідомості. Бо незалежність — це не подія, а процес.\n\n🕊️ Поділіться з друзями, коментуйте, підписуйтесь на канал \"Життєворот\" — ми тримаємо руку на пульсі історії.\n\nIn this episode of \"Zhyttievorot\", we reveal the hidden history behind Ukraine’s road to independence.\nHow many times did Ukraine declare independence in the 20th century?\nWhy was the Ukrainian flag raised as early as 1848?\nWhat were Western leaders afraid of in 1991?\nAnd how did Ukrainian diplomacy win international recognition?\n\n📆 Key events discussed:\n— Jan 22, 1918 – The Fourth Universal\n— 1939 – Declaration of Carpathian Ukraine\n— June 30, 1941 – Restoration of statehood in Lviv\n— Aug 24, 1991 – Declaration of Independence\n— Dec 1, 1991 – Historic referendum\n\n🎙️ This episode features quotes from Lina Kostenko, Viacheslav Chornovil, and other key figures in Ukraine’s struggle.\nWe draw parallels with post-WWII Germany and Japan, challenging viewers to reflect on what true independence means.\n\n🔥 More than just a historical retelling — this is a call to national awareness. Independence is not a moment; it's a mindset.\n\n💬 Like, comment, and subscribe to Zhyttievorot to stay in touch with the pulse of history.","media":null,"shorts":[]},{"id":"4XX8wKEqCVI","kind":"video","cat":"people","title":"Неймовірна історія Лицаря із Кульчиць — дізнайся першим!","date":"2025-08-17","min":12,"sec":739,"text":"Хто насправді приніс каву до Європи?\nЦе історія Юрія Франца Кульчицького — українця зі села Кульчиці, який врятував Відень від турецької навали у 1683 році. Завдяки його сміливості, розвідницькому таланту й… любові до кави, на європейській мапі з’явилася перша кав’ярня — «Під синьою пляшкою».\nУ цьому випуску ви дізнаєтесь:\n– Чим Кульчицький здивував турків?\n– Як він пробрався через 200-тисячне військо ворога?\n– Чому він відмовився від золота, але вибрав… мішки з кавою?\n– Як народився напій \"кава по-віденськи\"?\n– І звісно — як Львів став кавовою столицею України.\n\n📍 Подивіться до кінця — ця історія про те, як українець змінив Європу… через каву ☕\n\n🖤 Підписуйтеся, щоб не пропустити нові історії з глибини нашої минувшини!","media":null,"shorts":[]},{"id":"HcZCfejpyHw","kind":"video","cat":"history","title":"Вічна загроза: історія московського загарбництва","date":"2025-08-10","min":12,"sec":696,"text":"Політика москви: від Улусу Орди до федерації\"\n\nЧому московія завжди загарбувала? Бо це не випадковість — це суть її державної ідеології, сформованої ще з часів Улусу Золотої Орди. У цьому випуску \"Життєвороту\" - проводимо історичну лінію: від ординської спадщини московії — через імперське розростання, радянські вторгнення й репресії — до сучасної агресії ерефії. Усі серпневі \"випадковості\" — лише ланки одного ланцюга.\n\n🎯 Чому варто подивитись:\nВідео показує, що загарбництво — це не лише зовнішня політика москви, а сама її ідентичність. Це ключ до розуміння сьогоднішньої війни. Якщо ми забуваємо уроки минулого — ми втрачаємо здатність захищати майбутнє.\n\n⚔️ Звідки йде загроза:\nмосковія — не просто стара назва. Це метафора: від Улусу Орди до «федерації» москва лишається імперією без каяття, з тими ж методами — насильство, брехня, захоплення.\n\n✊ Підтримай свідомий контент:\nПостав вподобайку 👍, залиш коментар 💬 (чи вважаєш ти ерефію спадкоємцем Орди?), пошир відео 📤 та підпишись на канал 🛎️ — щоб не загубитися у Життєвороті.","media":null,"shorts":[]},{"id":"zjpn40SCcSk","kind":"video","cat":"people","title":"Правда про життя Лесі Українки вражає!","date":"2025-08-03","min":16,"sec":934,"text":"🔥 Леся Українка — не «хвора поетка», а сильна, вільна і бунтівна. У новому випуску «Життєвороту» ми розвінчуємо міфи, що її скували: якою вона була насправді? Без бронзи і штампів. Дитинство без ляльок, перший декрет у XIX столітті, дистанційна освіта, поїздки Європою, кохання й драма, цивільний шлюб, заборонені п’єси й пророчі слова, які звучать особливо гостро сьогодні.\n\n📖 Леся — перекладачка, драматургиня, еліта нації. Її слово — вогонь, а шлях — дороговказ. Чому вона «одержима» і що спільного має із сучасною українкою? Як її фемінізм, мовна боротьба і любов до свободи говорять до нас з майбутнього?\n\n🕯 Доєднуйтесь до розмови про справжню Лесю. Ту, якої не показували в підручниках.\n\n📌 Підписуйтесь на «Життєворот», щоб не загубитися в часі.\n💬 Пишіть в коментарях: яка з історій про Лесю вразила вас найбільше?","media":null,"shorts":[]},{"id":"tFFrZRhs6AQ","kind":"video","cat":"people","title":"Мільйонер, що став праведником","date":"2025-07-27","min":16,"sec":972,"text":"🔥 Мільйонер, що став праведником: неймовірна історія митрополита Андрея Шептицького\n\nАндрей Шептицький — постать, яку століттями намагалися стерти з української пам’яті. Мільйонер, підприємець, духовний лідер і благодійник, якого радянська пропаганда називала ворогом, а світ — праведником народів.\n\nУ новому випуску «Життєвороту» дізнаєтесь:\n🔸 Як багатий граф став ченцем і провідником греко-католиків\n🔸 Чому його вважали небезпечним — і більшовики, і нацисти\n🔸 Як він створював банки, лікарні, музеї та гімназії\n🔸 Кого з українських діячів підтримував фінансово\n🔸 Як рятував євреїв під час Голокосту\n🔸 Чому його дії випереджали свій час\n\n📌 Підписуйтеся, щоб не втратити історії, які формують українську силу.\n💬 Поділіться в коментарях: ким є Андрей Шептицький для вас — церковним лідером, національним героєм чи стратегом із далекоглядним баченням?","media":null,"shorts":[]},{"id":"XeQo6lzPvEI","kind":"video","cat":"people","title":"Два гетьмани від Конотопа до Полтави","date":"2025-07-20","min":20,"sec":1192,"text":"🔷 Два гетьмани: від Конотопа до Полтави\nЩо об’єднує Івана Виговського та Івана Мазепу? Дві епохальні битви — Конотопська перемога 1659 року та Полтавська поразка 1709-го. У цьому випуску «Життєвороту» ми простежимо історичну вісь, що з’єднує боротьбу двох гетьманів за волю України.\n\n⚔️ Конотоп — тріумф української зброї над московитами.\n🔥 Полтава — не кінець, а початок довгої боротьби.\n📜 Ми говоримо про битви, угоди, союзи, втрати і надії.\n🕯 Чому Мазепа — не зрадник, а провидець?\n🧭 Чому імперія боялася Виговського?\n\nЦе не просто історія. Це дзеркало нашого сьогодення.\n\n📌 Підписуйтеся, щоб не загубитися в історичному потоці.\n💬 Напишіть у коментарях: Чи зуміємо ми виграти свою Полтаву?\n📺 Дивіться також інші випуски «Життєвороту».","media":null,"shorts":[{"id":"nDzpGgCEMNk","title":"А.Л.Ж.И.Р: Не лише 🇩🇿 країна, але й сторінка історії"}]},{"id":"-wZqkyKc2tM","kind":"video","cat":"history","title":"Герой чи нацистський агент","date":"2025-07-06","min":20,"sec":1187,"text":"📜 Приклад українського героїзму: Акт 30 червня 1941 року | Шухевич, Бандера, Стецько 30 червня 1941 року у Львові було проголошено Акт відновлення української державності — сміливий ідеалістичний крок у найтемніші часи Другої світової. Яку роль у цьому відігравали Роман Шухевич, Ярослав Стецько і Степан Бандера? Чому цю подію роками замовчували, а націоналістів таврували як \"агентів нацизму\"? У цьому випуску каналу Життєворот — глибокий аналіз того, як події 1941 року вплинули на українську ідентичність, що пережили покоління репресій, пацифікацій і концтаборів, і як ця історична тяглість триває сьогодні, коли ЗСУ продовжує боротьбу за незалежність. 🔔 Підписуйтесь на канал, щоб не загубитись у вирі подій і тримати руку на пульсі української історії.","media":null,"shorts":[{"id":"uXXyritt1o8","title":"Приклад українського героїзму"},{"id":"niIO1CrG4PE","title":"Бандера і Стецько: виклик Гітлеру — ціною арешту"}]},{"id":"Iyz0PRdoAhA","kind":"video","cat":"history","title":"Як українець проклав дорогу до Місяця","date":"2025-06-29","min":19,"sec":1156,"text":"🚀 Як українець проклав дорогу до Місяця 🌕\n\nДізнайтеся захоплюючу історію про те, як український вчений чи інженер зробив значний внесок у дослідження Місяця. Це відео розкриває невідомі факти та досягнення, які допомогли прокласти шлях до нашого супутника.\n\n🔹 Хто був цим видатним українцем?\n🔹 Які технології або відкриття він зробив?\n🔹 Як його робота вплинула на сучасні космічні дослідження?\n\nДивіться відео, щоб дізнатися більше про цей важливий внесок в історію космонавтики! Не забудьте поставити вподобайку, підписатися та залишити коментар з вашими думками та питаннями. 👍🌟","media":null,"shorts":[{"id":"7b3byKyz2KQ","title":"Особистий ворог Сталіна та Символ Опору та Національної Гідності"}]},{"id":"i0uCM-G8DG0","kind":"video","cat":"history","title":"Чи правда те, що ви знали про Другу світову?","date":"2025-06-22","min":16,"sec":986,"text":"🎥 Велика Вітчизняна війна — міф, який Москва експлуатує і сьогодні. У цьому випуску розвінчуємо радянську пропаганду, пояснюємо, чому українці мають називати ті події Другою світовою війною, і розкриваємо правду про спільні дії СРСР і нацистської Німеччини.\n\n📚 З цього відео ви дізнаєтесь:\n\nЩо не так із терміном \"Велика Вітчизняна\";\n\nЧому 22 червня — не початок війни для України;\n\nЯкі міфи Москва досі просуває щодо Другої світової;\n\nЯк історію переписували на користь Кремля;\n\nЯкою була участь українців у конфліктах до 1941 року.\n\n🎙 Говоримо з позиції української правди. Без прикрас. Із фактами.\n📌 Підтримайте «Життєворот» вподобайкою, коментарем і підпискою – це допомагає не губитися у вирі інформаційної війни.","media":null,"shorts":[]},{"id":"jM3UjgKYmTA","kind":"video","cat":"history","title":"Обжитий ГУЛАГ","date":"2025-06-21","min":22,"sec":1336,"text":"🔴 Обжитий гулаг: як ерефія перетворила країну на архіпелаг страху\nУ новому випуску «Життєвороту» говоримо про жахливу спадщину сталінського ГУЛАГу — від Соловків до Магадану, від терору до повстань. Як радянська система створила гігантську машину репресій, що поглинула мільйони? І чому сучасна Росія зберігає риси цього обжитого архіпелагу?\n\n📖 Ми згадуємо книгу Олександра Солженіцина «Архіпелаг ГУЛАГ» — один із творів, що струсонув світ. Розкриваємо правду про СЛОН, А.Л.Ж.И.Р, ЧСІР, і чому бандерівці стали символом спротиву в таборах.\nТакож обговоримо, як Захід реагував на викриття, і чому сьогоднішня війна — це не лише війна за землю, а й за історичну памʼять.\n\n📌 Підписуйтеся, аби не втратити розуміння того, як історія формує наше сьогодення.💬 А як ви вважаєте: чи може держава змінитися, не визнавши злочинів минулого?","media":null,"shorts":[]},{"id":"7Bc4y1FqhMA","kind":"video","cat":"people","title":"Особистий ворог Сталіна","date":"2025-06-15","min":24,"sec":1445,"text":"🎥 У цьому випуску ви дізнаєтесь про постать, яка стала особистим ворогом Сталіна — Євгена Коновальця. Його боявся Кремль. За ним полювало НКВД. Його смерть сколихнула українську еміграцію та стала початком нової боротьби. Хто він? Якою була його роль у створенні ОУН? Чому його ім’я довго замовчувалося в СРСР?\n\n📌 З цього відео ви дізнаєтесь:\n\nХто такий Євген Коновалець і чому його називали «вождем» українського націоналізму.\n\nЯк створювалася Організація українських націоналістів.\n\nЯк радянська влада готувала вбивство Коновальця.\n\nЧому 23 травня вважається Днем Героїв.\n\n🕯️ Пам’ятаймо тих, хто поклав життя за незалежність України. Без їхнього подвигу не було б нашого сьогодення.\n\n👍 Постав лайк, якщо вважаєш, що українці повинні знати свою історію.\n💬 Напиши в коментарях, що тебе найбільше вразило у постаті Коновальця.\n🔗 Поділися відео з друзями — це найкраща підтримка каналу.","media":null,"shorts":[]},{"id":"_ohDO0-z4cI","kind":"video","cat":"history","title":"Емський указ: як забороняли українську мову","date":"2025-06-08","min":16,"sec":950,"text":"Емський указ 1876 року — офіційна заборона української мови в Російській імперії. Хто і чому прагнув знищити нашу мову? Як українці чинили спротив? Хронологія утисків, долі заборонених діячів, гумор і трагедія — все у новому відео каналу Життєворот.","media":null,"shorts":[]}];
+
+    /* =====================================================================
+       ДОПОМІЖНЕ
+       ===================================================================== */
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+    const store = {
+      get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+    };
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const hasVoice = (w) => true;
+    const firstLine = (w) => (w.text || "").replace(/\s+/g, " ").replace(/^[.…\s]+/, "").trim() || "Короткий випуск";
+    const catName = (c) => (CATS.find((x) => x.id === c) || {}).name || "";
+    const ytThumb = (id, q) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${q || "mqdefault"}.jpg`;
+    const workAuthor = (w) => w.author || CONFIG.authorName;
+    const initials = (name) => name.replace(/[^\p{L}\s'-]/gu, "").trim().split(/\s+/).slice(0, 2).map((x) => x.charAt(0).toUpperCase()).join("");
+    // Обкладинка твору: своя картинка → фото читачки (для її творів) → ініціали автора
+    function coverInner(w) {
+      return `<img class="cover-img" src="${esc(ytThumb(w.id))}" alt="" loading="lazy" />`;
+    }
+    const fmtTime = (t) => {
+      if (!isFinite(t) || t < 0) t = 0;
+      const m = Math.floor(t / 60), sec = Math.floor(t % 60);
+      return `${m}:${String(sec).padStart(2, "0")}`;
+    };
+    const ICON_PLAY_BIG = `<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
+    const ICON_PAUSE_BIG = `<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>`;
+    const ICON_PLAY_SM = ICON_PLAY_BIG.replace(/26/g, "18");
+    const ICON_PAUSE_SM = ICON_PAUSE_BIG.replace(/26/g, "18");
+    const fmtDate = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" }) : "";
+    const plural = (n, one, few, many) => {
+      const m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return one;
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+      return many;
+    };
+    let toastTimer;
+    function toast(msg) {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("visible"), 1800);
+    }
+
+    const ICON_HEART = (filled) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
+    const ICON_PLAY = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
+
+    /* =====================================================================
+       ТЕМА: АВТО (за часом) / ДЕНЬ / НІЧ
+       ===================================================================== */
+    const DAY_START = 7, NIGHT_START = 20;
+    let themeMode = store.get("themeMode", "auto");
+
+    function themeByTime() {
+      const h = new Date().getHours();
+      return h >= DAY_START && h < NIGHT_START ? "light" : "dark";
+    }
+
+    function applyTheme() {
+      const theme = themeMode === "auto" ? themeByTime() : themeMode;
+      if (document.documentElement.dataset.theme !== theme) {
+        document.documentElement.dataset.theme = theme;
+      }
+      $("#meta-theme-color").setAttribute("content", theme === "dark" ? "#141626" : "#FBF6EE");
+      $$(".theme-btn").forEach((b) => {
+        const on = b.dataset.mode === themeMode;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-checked", on);
+      });
+    }
+
+    $$(".theme-btn").forEach((b) => b.addEventListener("click", () => {
+      themeMode = b.dataset.mode;
+      store.set("themeMode", themeMode);
+      applyTheme();
+      const names = { auto: "Тема змінюється за часом доби", light: "Денна тема", dark: "Нічна тема" };
+      toast(names[themeMode]);
+    }));
+    setInterval(applyTheme, 60 * 1000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) applyTheme(); });
+
+    function makeStars() {
+      const layer = $("#stars");
+      for (let i = 0; i < 46; i++) {
+        const s = document.createElement("span");
+        const size = Math.random() < 0.15 ? 2.5 : Math.random() * 1.4 + 0.8;
+        s.className = "star";
+        s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;--dur:${(3 + Math.random() * 5).toFixed(1)}s;--delay:${(-Math.random() * 6).toFixed(1)}s`;
+        layer.appendChild(s);
+      }
+    }
+
+    /* =====================================================================
+       ОБРАНЕ
+       ===================================================================== */
+    let favorites = new Set(store.get("favorites", []).filter((id) => WORKS.some((w) => w.id === id)));
+
+    function toggleFav(id) {
+      if (favorites.has(id)) { favorites.delete(id); toast("Прибрано з обраного"); }
+      else { favorites.add(id); toast("Додано в обране ♥"); }
+      store.set("favorites", [...favorites]);
+      updateFavBadge();
+    }
+
+    function updateFavBadge() {
+      const b = $("#fav-badge");
+      b.textContent = favorites.size;
+      b.classList.toggle("visible", favorites.size > 0);
+    }
+
+    /* =====================================================================
+       НАВІГАЦІЯ МІЖ ЕКРАНАМИ
+       ===================================================================== */
+    let currentScreen = "cover";
+    let readerReturn = "catalog";
+
+    function go(name, opts = {}) {
+      if (name === "catalog") renderCatalog();
+      if (name === "favorites") renderFavorites();
+      $$(".screen").forEach((s) => s.classList.remove("active"));
+      $("#screen-" + name).classList.add("active");
+      const navName = name === "reader" ? readerReturn : name;
+      $$(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.go === navName));
+      currentScreen = name;
+      if (typeof updateMini === "function") updateMini();
+      if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: "instant" });
+      if (!opts.noHistory) history.pushState({ screen: name, workId: opts.workId || null }, "");
+    }
+
+    document.addEventListener("click", (e) => {
+      const g = e.target.closest("[data-go]");
+      if (g) go(g.dataset.go);
+    });
+
+    window.addEventListener("popstate", (e) => {
+      const st = e.state || { screen: "cover" };
+      if (st.screen === "reader" && st.workId) openWork(st.workId, { noHistory: true });
+      else go(st.screen, { noHistory: true });
+    });
+
+    /* =====================================================================
+       КАТАЛОГ
+       ===================================================================== */
+    let filter = "all";
+    let query = "";
+
+    function workCard(w) {
+      const fav = favorites.has(w.id);
+      return `
+        <article class="work-card" data-open="${esc(w.id)}" tabindex="0">
+          <div class="work-thumb wide cover-gen" aria-hidden="true">${coverInner(w)}</div>
+          <div class="work-card-body">
+            <div class="work-card-author">${esc(catName(w.cat))}</div>
+            <h3 class="work-card-title">${esc(w.title)}</h3>
+            <p class="work-card-excerpt">${esc(firstLine(w))}</p>
+            <div class="work-card-meta">
+              <span class="video-badge">${ICON_PLAY} ${w.min ? w.min + " хв" : "дивитися"}</span>${w.shorts.length ? `<span>+ коротка версія</span>` : ""}${saved.has(w.id) ? `<span>⬇ збережено</span>` : ""}
+              <span>${esc(fmtDate(w.date))}</span>
+            </div>
+          </div>
+          <button class="fav-icon-btn ${fav ? "is-fav" : ""}" data-fav="${esc(w.id)}" aria-label="${fav ? "Прибрати з обраного" : "Додати в обране"}">${ICON_HEART(fav)}</button>
+        </article>`;
+    }
+
+    function emptyState(title, hint) {
+      return `<div class="empty-state">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>
+        <p>${title}</p><span>${hint}</span></div>`;
+    }
+
+    let shown = 30;
+    function renderCatalog() {
+      const q = query.trim().toLowerCase();
+      const match = (w) => !q || w.title.toLowerCase().includes(q) || (w.text || "").toLowerCase().includes(q) || w.shorts.some((s) => s.title.toLowerCase().includes(q));
+      const list = WORKS.filter((w) => (filter === "all" || (filter === "saved" ? saved.has(w.id) : w.cat === filter)) && match(w));
+      let html = "";
+      if (filter === "all" && !q) {
+        html = `<div class="works-list">${list.slice(0, shown).map(workCard).join("")}</div>`;
+        if (list.length > shown) html += `<button class="more-btn" id="more-btn">Показати ще (${list.length - shown})</button>`;
+      } else {
+        html = list.length ? `<h3 class="catalog-group-title">${esc(filter === "all" ? "Знайдено" : filter === "saved" ? "Збережені на телефоні" : catName(filter))}<span class="catalog-group-count">${list.length}</span></h3>
+          <div class="works-list">${list.map(workCard).join("")}</div>` : "";
+      }
+      $("#catalog-list").innerHTML = list.length ? html : (filter === "saved" ? emptyState("Ще нічого не збережено", "Відкрийте випуск і натисніть «Зберегти для офлайну»") : emptyState("Нічого не знайдено", "Спробуйте інше слово або інший розділ"));
+      const mb = $("#more-btn");
+      if (mb) mb.addEventListener("click", () => { shown += 30; renderCatalog(); });
+      const nv = WORKS.filter((w) => w.kind === "video").length;
+      $("#catalog-subtitle").textContent = `${nv} ${plural(nv, "випуск", "випуски", "випусків")} · нові зверху`;
+    }
+
+    function renderFavorites() {
+      const items = WORKS.filter((w) => favorites.has(w.id));
+      $("#favorites-list").innerHTML = items.length
+        ? `<div class="works-list">${items.map(workCard).join("")}</div>`
+        : emptyState("Тут поки порожньо", "Натисніть ♡ біля твору, щоб зберегти його тут");
+    }
+
+    $("#search").addEventListener("input", (e) => {
+      query = e.target.value;
+      $("#search-clear").classList.toggle("visible", !!query);
+      renderCatalog();
+    });
+    $("#search-clear").addEventListener("click", () => {
+      query = "";
+      $("#search").value = "";
+      $("#search-clear").classList.remove("visible");
+      renderCatalog();
+      $("#search").focus();
+    });
+    $$(".filter-tab").forEach((t) => t.addEventListener("click", () => {
+      filter = t.dataset.filter;
+      $$(".filter-tab").forEach((x) => x.classList.toggle("active", x === t));
+      renderCatalog();
+    }));
+
+    // Кліки по картках (відкрити / в обране)
+    document.addEventListener("click", (e) => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        e.stopPropagation();
+        toggleFav(favBtn.dataset.fav);
+        if (currentScreen === "catalog") renderCatalog();
+        if (currentScreen === "favorites") renderFavorites();
+        return;
+      }
+      const card = e.target.closest("[data-open]");
+      if (card) {
+        readerReturn = currentScreen === "favorites" ? "favorites" : "catalog";
+        openWork(card.dataset.open);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      const card = e.target.closest && e.target.closest("[data-open]");
+      if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); card.click(); }
+    });
+
+    /* =====================================================================
+       ЧИТАНКА
+       ===================================================================== */
+    const FONT_SIZES = [0.94, 1.0, 1.08, 1.18, 1.3, 1.44];
+    let fontIdx = store.get("fontIdx", 2);
+    let currentWorkId = null;
+
+    function applyFont() {
+      fontIdx = Math.max(0, Math.min(FONT_SIZES.length - 1, fontIdx));
+      $("#reader-text").style.setProperty("--reader-size", FONT_SIZES[fontIdx] + "rem");
+      $("#font-minus").disabled = fontIdx === 0;
+      $("#font-plus").disabled = fontIdx === FONT_SIZES.length - 1;
+      store.set("fontIdx", fontIdx);
+    }
+    $("#font-minus").addEventListener("click", () => { fontIdx--; applyFont(); });
+    $("#font-plus").addEventListener("click", () => { fontIdx++; applyFont(); });
+
+    function readingList() {
+      return readerReturn === "favorites" ? WORKS.filter((w) => favorites.has(w.id)) : WORKS;
+    }
+
+    /* =====================================================================
+       АУДІО: один плеєр на весь додаток
+       ===================================================================== */
+    const audio = new Audio();
+    audio.preload = "metadata";
+    let playingId = null;
+    let seeking = false;
+
+    function playWork(w) {
+      if (playingId !== w.id) {
+        playingId = w.id;
+        audio.src = w.audio;
+      }
+      audio.play().catch(() => toast("Не вдалося відтворити запис"));
+    }
+
+    function togglePlay(w) {
+      if (playingId === w.id && !audio.paused) audio.pause();
+      else playWork(w);
+    }
+
+    function syncPlayerUI() {
+      const isCur = currentWorkId && playingId === currentWorkId;
+      const playing = !audio.paused && !!playingId;
+      const btn = $("#player-play");
+      if (btn) {
+        const on = isCur && playing;
+        btn.innerHTML = on ? ICON_PAUSE_BIG : ICON_PLAY_BIG;
+        btn.setAttribute("aria-label", on ? "Пауза" : "Слухати");
+      }
+      const range = $("#player-range");
+      if (range && !seeking) {
+        const dur = isCur ? audio.duration : NaN;
+        range.max = isFinite(dur) ? dur : 0;
+        range.value = isCur ? audio.currentTime : 0;
+        $("#player-cur").textContent = fmtTime(isCur ? audio.currentTime : 0);
+        $("#player-dur").textContent = isFinite(dur) ? fmtTime(dur) : "–:––";
+      }
+      updateMini();
+    }
+
+    ["play", "pause", "timeupdate", "loadedmetadata", "durationchange"].forEach((ev) => audio.addEventListener(ev, syncPlayerUI));
+    audio.addEventListener("ended", () => { audio.currentTime = 0; syncPlayerUI(); });
+    audio.addEventListener("error", () => { if (playingId) toast("Запис недоступний"); });
+
+    function updateMini() {
+      const w = WORKS.find((x) => x.id === playingId);
+      const show = !!w && !(currentScreen === "reader" && currentWorkId === playingId);
+      $("#mini-player").classList.toggle("visible", show);
+      document.body.classList.toggle("has-mini", show);
+      if (!w) return;
+      const thumb = $("#mini-thumb");
+      if (thumb.dataset.id !== w.id) {
+        thumb.dataset.id = w.id;
+        thumb.innerHTML = coverInner(w);
+        $("#mini-title").textContent = w.title;
+        $("#mini-author").textContent = workAuthor(w);
+      }
+      const playing = !audio.paused;
+      $("#mini-play").innerHTML = playing ? ICON_PAUSE_SM : ICON_PLAY_SM;
+      $("#mini-play").setAttribute("aria-label", playing ? "Пауза" : "Слухати");
+    }
+
+    $("#mini-play").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const w = WORKS.find((x) => x.id === playingId);
+      if (w) togglePlay(w);
+    });
+    $("#mini-player").addEventListener("click", () => {
+      if (playingId) openWork(playingId);
+    });
+
+    const SKIP_SVG = (dir) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dir < 0 ? '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>' : '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/>'}</svg>`;
+
+    const embed = (id, title, vertical) => `<div class="video-wrap${vertical ? " vertical" : ""}">
+        <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+      <a class="video-open-link" href="https://www.youtube.com/${vertical ? "shorts/" : "watch?v="}${encodeURIComponent(id)}" target="_blank" rel="noopener">Відкрити в YouTube</a>`;
+
+    function renderListen(w) {
+      const block = $("#listen-block");
+      const vertical = w.kind === "short";
+      block.innerHTML = `<button class="video-poster" id="btn-listen" aria-label="Дивитися: ${esc(w.title)}">
+          <img src="${esc(ytThumb(w.id, "hqdefault"))}" alt="" />
+          <span class="play-btn" aria-hidden="true">${ICON_PLAY_BIG}</span>
+        </button>
+        ${w.shorts.length ? `<div class="shorts-block"><div class="shorts-label">Коротка версія</div>
+          ${w.shorts.map((s) => `<button class="short-chip" data-short="${esc(s.id)}"><span class="chip-ic">${ICON_PLAY}</span><span>${esc(s.title)}</span></button>`).join("")}
+          <div class="short-player" id="short-player"></div></div>` : ""}`;
+      if (w.media) {
+        block.insertAdjacentHTML("beforeend", `<div class="offline-row"><span id="save-info"></span><button class="save-btn" id="save-btn"></button></div>`);
+        renderSave(w);
+      }
+      $("#btn-listen").addEventListener("click", () => {
+        if (w.media) {
+          $("#btn-listen").outerHTML = `<video class="local-video" src="${esc(w.media)}" controls autoplay playsinline></video>`;
+        } else if (!navigator.onLine) {
+          toast("Без інтернету цей випуск не відтвориться");
+        } else {
+          $("#btn-listen").outerHTML = embed(w.id, w.title, vertical);
+        }
+      });
+      block.querySelectorAll("[data-short]").forEach((b) => b.addEventListener("click", () => {
+        const s = w.shorts.find((x) => x.id === b.dataset.short);
+        if (!$("#btn-listen")) renderListen(w);   // зупинити повне відео
+        $("#short-player").innerHTML = embed(s.id, s.title, true);
+      }));
+    }
+
+    /* ---------- ОФЛАЙН ---------- */
+    let saved = new Set(store.get("saved", []));
+    const MEDIA_CACHE = "zh-media-v1";
+    const fmtMB = (b) => (b / 1048576).toFixed(b > 104857600 ? 0 : 1) + " МБ";
+    function renderSave(w) {
+      const b = $("#save-btn"), info = $("#save-info");
+      if (!b) return;
+      const on = saved.has(w.id);
+      b.classList.toggle("saved", on);
+      b.disabled = false;
+      b.textContent = on ? "✓ Збережено · прибрати" : "⬇ Зберегти для офлайну";
+      info.textContent = on ? "Гратиме без інтернету" : "";
+      b.onclick = () => (on ? unsave(w) : save(w));
+    }
+    async function save(w) {
+      if (!("caches" in window)) { toast("Цей браузер не вміє зберігати"); return; }
+      const b = $("#save-btn"), info = $("#save-info");
+      b.disabled = true; b.textContent = "Зберігаю…";
+      try {
+        const res = await fetch(w.media);
+        if (!res.ok) throw new Error(res.status);
+        const total = +res.headers.get("content-length") || 0;
+        const reader = res.body.getReader(); const parts = []; let got = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          parts.push(value); got += value.length;
+          if (info) info.textContent = total ? `${Math.round(got / total * 100)}% · ${fmtMB(total)}` : fmtMB(got);
+        }
+        const blob = new Blob(parts, { type: res.headers.get("content-type") || "video/mp4" });
+        const c = await caches.open(MEDIA_CACHE);
+        await c.put(new URL(w.media, location.href).href, new Response(blob, { headers: { "Content-Type": blob.type, "Content-Length": blob.size } }));
+        saved.add(w.id); store.set("saved", [...saved]);
+        toast("Збережено на телефон");
+      } catch (e) { toast("Не вдалося зберегти"); }
+      if (currentWorkId === w.id) renderSave(w);
+    }
+    async function unsave(w) {
+      try { const c = await caches.open(MEDIA_CACHE); await c.delete(new URL(w.media, location.href).href); } catch {}
+      saved.delete(w.id); store.set("saved", [...saved]);
+      toast("Прибрано з телефона");
+      if (currentWorkId === w.id) renderSave(w);
+    }
+    function netState() { document.body.classList.toggle("is-offline", !navigator.onLine); }
+    addEventListener("online", netState); addEventListener("offline", netState); netState();
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    /* ---------- ТИХЕ ОНОВЛЕННЯ: нові відео з каналу ---------- */
+    async function refreshEpisodes() {
+      if (!navigator.onLine) return;
+      try {
+        const r = await fetch("episodes.json?t=" + Date.now(), { cache: "no-store" });
+        if (!r.ok) return;
+        const fresh = await r.json();
+        const known = new Set(WORKS.map((w) => w.id));
+        const added = fresh.filter((w) => !known.has(w.id));
+        const changed = added.length || fresh.some((w) => {
+          const old = WORKS.find((x) => x.id === w.id);
+          return old && (old.shorts.length !== w.shorts.length || old.media !== w.media);
+        });
+        if (!changed) return;
+        WORKS.splice(0, WORKS.length, ...fresh);
+        if (currentScreen === "catalog") renderCatalog();
+        if (currentScreen === "favorites") renderFavorites();
+        fillConfig();
+        if (added.length) toast(added.length === 1 ? "Новий випуск: " + added[0].title : "Нових випусків: " + added.length);
+      } catch {}
+    }
+    setTimeout(refreshEpisodes, 1500);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshEpisodes(); });
+
+    function openWork(id, opts = {}) {
+      const w = WORKS.find((x) => x.id === id);
+      if (!w) return;
+      currentWorkId = id;
+      $("#reader-kind").textContent = catName(w.cat);
+      $("#reader-title").textContent = w.title;
+      $("#reader-author").textContent = "";
+      $("#reader-cover").style.display = "none";
+      $("#reader-date").textContent = `Випуск від ${fmtDate(w.date)}${w.min ? " · " + w.min + " хв" : ""}`;
+      const text = $("#reader-text");
+      text.className = "reader-text story";
+      text.innerHTML = (w.text || "").split(/\n\s*\n/).map((p) => `<p>${esc(p.trim()).replace(/\n/g, "<br>")}</p>`).join("");
+      $("#text-section").style.display = w.text ? "" : "none";
+      // якщо запису немає — текст одразу відкритий, інакше як у минулий раз
+      const open = store.get("textOpen", true);
+      $("#reader-text-wrap").classList.toggle("open", open);
+      $("#text-toggle").setAttribute("aria-expanded", open);
+      renderListen(w);
+      renderReaderFav();
+      $("#reader-back-label").textContent = readerReturn === "favorites" ? "До обраного" : "До випусків";
+
+      const list = readingList();
+      const i = list.findIndex((x) => x.id === id);
+      const prev = i > 0 ? list[i - 1] : null;
+      const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+      $("#reader-prev").disabled = !prev;
+      $("#reader-next").disabled = !next;
+      $("#reader-prev-title").textContent = prev ? prev.title : "—";
+      $("#reader-next-title").textContent = next ? next.title : "—";
+      $("#reader-prev").querySelector(".reader-nav-label").textContent = "← Новіший";
+      $("#reader-next").querySelector(".reader-nav-label").textContent = "Давніший →";
+      $("#reader-prev").onclick = () => prev && openWork(prev.id);
+      $("#reader-next").onclick = () => next && openWork(next.id);
+
+      applyFont();
+      go("reader", { ...opts, workId: id });
+    }
+
+    function renderReaderFav() {
+      const fav = favorites.has(currentWorkId);
+      const b = $("#reader-fav");
+      b.innerHTML = ICON_HEART(fav);
+      b.classList.toggle("is-fav", fav);
+      b.setAttribute("aria-label", fav ? "Прибрати з обраного" : "Додати в обране");
+    }
+    $("#reader-fav").addEventListener("click", () => { toggleFav(currentWorkId); renderReaderFav(); });
+    $("#reader-back").addEventListener("click", () => go(readerReturn));
+    $("#text-toggle").addEventListener("click", () => {
+      const wrap = $("#reader-text-wrap");
+      const open = !wrap.classList.contains("open");
+      wrap.classList.toggle("open", open);
+      $("#text-toggle").setAttribute("aria-expanded", open);
+      store.set("textOpen", open);
+    });
+
+    /* =====================================================================
+       ОБКЛАДИНКА ТА "ПРО АВТОРА"
+       ===================================================================== */
+    function fillConfig() {
+      document.title = CONFIG.authorName;
+      $("#cover-label").textContent = CONFIG.coverLabel;
+      $("#cover-title").textContent = CONFIG.authorName;
+      $("#cover-subtitle").textContent = CONFIG.coverSubtitle;
+      $("#cover-dedication").textContent = CONFIG.dedication;
+
+      const photo = $("#about-photo");
+      if (CONFIG.authorPhoto) {
+        photo.innerHTML = `<img src="${esc(CONFIG.authorPhoto)}" alt="${esc(CONFIG.authorName)}" />`;
+      } else {
+        photo.textContent = CONFIG.authorName.trim().charAt(0).toUpperCase();
+      }
+      $("#about-name").textContent = CONFIG.authorName;
+      $("#about-channel").textContent = CONFIG.channelName;
+      $("#about-bio").innerHTML = CONFIG.authorBio.map((p) => `<p>${esc(p)}</p>`).join("");
+      $("#about-link").href = CONFIG.channelUrl;
+      $("#about-note").textContent = CONFIG.aboutNote;
+      const nv = WORKS.filter((w) => w.kind === "video").length;
+      const ns = WORKS.reduce((a, w) => a + w.shorts.length + (w.kind === "short" ? 1 : 0), 0);
+      $("#stat-poems").textContent = nv;
+      $("#stat-poems-l").textContent = plural(nv, "випуск", "випуски", "випусків");
+      $("#stat-stories").textContent = ns;
+      $("#stat-stories-l").textContent = plural(ns, "коротке", "короткі", "коротких");
+      $("#stat-videos").textContent = CATS.length;
+      $("#stat-videos-l").textContent = "розділів";
+    }
+
+    /* =====================================================================
+       СТАРТ
+       ===================================================================== */
+    applyTheme();
+    makeStars();
+    fillConfig();
+    updateFavBadge();
+    history.replaceState({ screen: "cover" }, "");
+    go("cover", { noHistory: true });
+  </script>
+</body>
+</html>

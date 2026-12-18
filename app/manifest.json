@@ -1,0 +1,14 @@
+{
+  "name": "Життєворот",
+  "short_name": "Життєворот",
+  "description": "Авторська передача «Життєворот»: про те, чим жили українці",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F1EA",
+  "theme_color": "#7A2E3B",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

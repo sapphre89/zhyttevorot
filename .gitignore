@@ -1,0 +1,18 @@
+# У репозиторій іде лише додаток «Життєворот» і те, з чого він збирається
+/*
+!/.gitignore
+!/.github/
+!/app/
+!/data/
+!/pwa/
+!/build_app.py
+!/update_channel.py
+!/osnova-index.html
+!/codex/
+/codex/*
+!/codex/design.css
+!/images/
+/images/*
+!/images/avtor.jpg
+!/README.md
+/data/*.backup.json
